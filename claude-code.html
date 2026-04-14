@@ -559,6 +559,433 @@
         </div>
     </div>
 
+    <!-- Section 09: Memory — How Claude Remembers -->
+    <div class="section">
+        <h2><span class="num">09</span>
+            <span class="en">Memory — How Claude Remembers Your Project</span>
+            <span class="vn">Bộ nhớ — Claude Nhớ Dự án Của Bạn Như thế nào</span>
+        </h2>
+
+        <p class="section-intro">
+            <span class="en">Every time you start Claude Code, it starts with a blank slate — it doesn't remember what you did last time. But there are two systems that fix this:</span>
+            <span class="vn">Mỗi lần bạn khởi động Claude Code, nó bắt đầu từ con số 0 — không nhớ bạn đã làm gì lần trước. Nhưng có hai hệ thống giải quyết vấn đề này:</span>
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>CLAUDE.md</th>
+                        <th>Auto Memory</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>
+                            <span class="en">Who writes it</span>
+                            <span class="vn">Ai viết</span>
+                        </strong></td>
+                        <td>
+                            <span class="en">You</span>
+                            <span class="vn">Bạn</span>
+                        </td>
+                        <td>Claude</td>
+                    </tr>
+                    <tr>
+                        <td><strong>
+                            <span class="en">What's in it</span>
+                            <span class="vn">Chứa gì</span>
+                        </strong></td>
+                        <td>
+                            <span class="en">Instructions, rules</span>
+                            <span class="vn">Hướng dẫn, quy tắc</span>
+                        </td>
+                        <td>
+                            <span class="en">Patterns Claude learned</span>
+                            <span class="vn">Những gì Claude tự học</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>
+                            <span class="en">When to use</span>
+                            <span class="vn">Khi nào dùng</span>
+                        </strong></td>
+                        <td>
+                            <span class="en">When you want to <strong>control</strong> Claude</span>
+                            <span class="vn">Khi bạn muốn <strong>điều khiển</strong> Claude</span>
+                        </td>
+                        <td>
+                            <span class="en">When you want Claude to <strong>learn</strong> from you</span>
+                            <span class="vn">Khi bạn muốn Claude <strong>tự học</strong> từ bạn</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="info-box tip">
+            <span class="en"><strong>Both are loaded at the start of every session.</strong> So Claude always knows your project context, even in a brand new conversation.</span>
+            <span class="vn"><strong>Cả hai đều được load vào đầu mỗi phiên.</strong> Nên Claude luôn biết bối cảnh dự án của bạn, ngay cả trong cuộc hội thoại hoàn toàn mới.</span>
+        </div>
+    </div>
+
+    <!-- Section 10: CLAUDE.md -->
+    <div class="section">
+        <h2><span class="num">10</span>
+            <span class="en">CLAUDE.md — Your Project's Instruction File</span>
+            <span class="vn">CLAUDE.md — File Hướng dẫn Dự án</span>
+        </h2>
+
+        <p class="section-intro">
+            <span class="en">CLAUDE.md is a file you put in your project folder that tells Claude about your project. Think of it like a brief for a freelancer — the more context you give, the better the work.</span>
+            <span class="vn">CLAUDE.md là file bạn đặt trong thư mục dự án để nói cho Claude biết về dự án của bạn. Hãy nghĩ như một bản tóm tắt cho freelancer — bạn cung cấp càng nhiều bối cảnh, kết quả càng tốt.</span>
+        </p>
+
+        <!-- Quick start -->
+        <div class="card">
+            <div class="card-header">
+                <div class="icon">&#9889;</div>
+                <div>
+                    <h3>
+                        <span class="en">Quickest Way to Create One</span>
+                        <span class="vn">Cách Tạo Nhanh Nhất</span>
+                    </h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <p class="section-intro" style="margin-bottom:0.75rem;">
+                    <span class="en">Just type this in Claude Code:</span>
+                    <span class="vn">Chỉ cần gõ lệnh này trong Claude Code:</span>
+                </p>
+                <div class="cmd-box">
+                    <code><span class="prompt">&gt; </span>/init</code>
+                </div>
+                <p class="section-intro" style="margin-top:0.75rem;">
+                    <span class="en">Claude will scan your project and create a CLAUDE.md with build commands, conventions, and project info it detects. If the file already exists, it suggests improvements instead of overwriting.</span>
+                    <span class="vn">Claude sẽ quét dự án và tạo CLAUDE.md với các lệnh build, quy ước, và thông tin dự án nó phát hiện được. Nếu file đã tồn tại, nó sẽ gợi ý cải thiện thay vì ghi đè.</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Where to put it -->
+        <div class="card">
+            <div class="card-header">
+                <div class="icon">&#128194;</div>
+                <div>
+                    <h3>
+                        <span class="en">Where to Put CLAUDE.md</span>
+                        <span class="vn">Đặt CLAUDE.md Ở đâu</span>
+                    </h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Scope</th>
+                                <th>Location</th>
+                                <th>
+                                    <span class="en">Shared with</span>
+                                    <span class="vn">Chia sẻ với</span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Project</strong></td>
+                                <td><code>./CLAUDE.md</code></td>
+                                <td>
+                                    <span class="en">Your team (via git)</span>
+                                    <span class="vn">Team (qua git)</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>
+                                    <span class="en">Personal</span>
+                                    <span class="vn">Cá nhân</span>
+                                </strong></td>
+                                <td><code>~/.claude/CLAUDE.md</code></td>
+                                <td>
+                                    <span class="en">Only you (all projects)</span>
+                                    <span class="vn">Chỉ bạn (mọi dự án)</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="info-box tip" style="margin-top:0.5rem;">
+                    <span class="en"><strong>For most users:</strong> Just put <code class="inline">CLAUDE.md</code> in your project's root folder. That's all you need.</span>
+                    <span class="vn"><strong>Với hầu hết người dùng:</strong> Chỉ cần đặt <code class="inline">CLAUDE.md</code> trong thư mục gốc dự án. Vậy là đủ.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Writing good instructions -->
+        <div class="card">
+            <div class="card-header">
+                <div class="icon">&#9998;</div>
+                <div>
+                    <h3>
+                        <span class="en">Writing Good Instructions</span>
+                        <span class="vn">Viết Hướng dẫn Hiệu quả</span>
+                    </h3>
+                    <p>
+                        <span class="en">Keep it under 200 lines. Be specific and clear.</span>
+                        <span class="vn">Giữ dưới 200 dòng. Cụ thể và rõ ràng.</span>
+                    </p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="cmd-label">
+                    <span class="en">Good — specific and verifiable</span>
+                    <span class="vn">Tốt — cụ thể và kiểm chứng được</span>
+                </div>
+                <div class="cmd-box" style="border-color: rgba(22,163,74,0.3);">
+                    <code><span class="comment"># My Coffee Shop Website</span><br><br><span class="comment">## Tech</span><br>HTML, CSS, JavaScript — no frameworks<br><br><span class="comment">## Style</span><br>- Dark theme with warm brown accents (#3E2723)<br>- Font: Inter for body, Playfair Display for headings<br>- Mobile-first, responsive<br><br><span class="comment">## Important</span><br>- Phone: 0909-123-456<br>- Address: 123 Nguyen Hue, District 1<br>- Always keep the contact info in the footer</code>
+                </div>
+
+                <div class="cmd-label" style="margin-top:1rem;">
+                    <span class="en">Bad — vague and unhelpful</span>
+                    <span class="vn">Không tốt — mơ hồ và vô ích</span>
+                </div>
+                <div class="cmd-box" style="border-color: rgba(255,68,102,0.3);">
+                    <code><span class="comment"># My Website</span><br>- Format code properly<br>- Test your changes<br>- Keep files organized</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Example template -->
+        <div class="card">
+            <div class="card-header">
+                <div class="icon">&#128203;</div>
+                <div>
+                    <h3>
+                        <span class="en">Starter Template</span>
+                        <span class="vn">Mẫu Bắt đầu</span>
+                    </h3>
+                    <p>
+                        <span class="en">Copy this and fill in your details:</span>
+                        <span class="vn">Copy mẫu này và điền thông tin của bạn:</span>
+                    </p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="cmd-box">
+                    <code><span class="comment"># [Your Project Name]</span><br><br><span class="comment">## About</span><br><span style="color:var(--primary-light);">[One sentence about what this project is]</span><br><br><span class="comment">## Tech</span><br><span style="color:var(--primary-light);">[What languages/tools are used]</span><br><br><span class="comment">## Style</span><br>- <span style="color:var(--primary-light);">[Color theme]</span><br>- <span style="color:var(--primary-light);">[Font preference]</span><br>- <span style="color:var(--primary-light);">[Any design rules]</span><br><br><span class="comment">## Key Info</span><br>- <span style="color:var(--primary-light);">[Important details that must not change]</span><br><br><span class="comment">## Rules</span><br>- <span style="color:var(--primary-light);">[Things Claude should always/never do]</span></code>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 11: .claude/rules/ -->
+    <div class="section">
+        <h2><span class="num">11</span>
+            <span class="en">Splitting Rules into Files</span>
+            <span class="vn">Tách Rules thành Nhiều File</span>
+        </h2>
+
+        <p class="section-intro">
+            <span class="en">When your CLAUDE.md gets too long, you can split your instructions into separate files inside <code class="inline">.claude/rules/</code>:</span>
+            <span class="vn">Khi CLAUDE.md quá dài, bạn có thể tách hướng dẫn thành các file riêng trong <code class="inline">.claude/rules/</code>:</span>
+        </p>
+
+        <div class="card">
+            <div class="card-body">
+                <div class="cmd-box">
+                    <code><span class="comment">my-project/</span><br>├── CLAUDE.md<br>├── .claude/<br>│   └── rules/<br>│       ├── <span style="color:var(--primary-light);">code-style.md</span><br>│       ├── <span style="color:var(--primary-light);">testing.md</span><br>│       └── <span style="color:var(--primary-light);">security.md</span><br>├── index.html<br>└── style.css</code>
+                </div>
+
+                <p class="section-intro" style="margin-top:0.75rem;">
+                    <span class="en">Each <code class="inline">.md</code> file is one topic. Claude loads all of them automatically. Name them descriptively: <code class="inline">testing.md</code>, <code class="inline">api-design.md</code>, <code class="inline">branding.md</code>.</span>
+                    <span class="vn">Mỗi file <code class="inline">.md</code> là một chủ đề. Claude tự động load tất cả. Đặt tên mô tả: <code class="inline">testing.md</code>, <code class="inline">api-design.md</code>, <code class="inline">branding.md</code>.</span>
+                </p>
+            </div>
+        </div>
+
+        <div class="info-box tip">
+            <span class="en"><strong>You don't need this right away.</strong> Start with a single CLAUDE.md. Only split into rules/ when your instructions get long (200+ lines). Most small projects are fine with just CLAUDE.md.</span>
+            <span class="vn"><strong>Bạn chưa cần dùng ngay.</strong> Bắt đầu với một file CLAUDE.md duy nhất. Chỉ tách thành rules/ khi hướng dẫn quá dài (200+ dòng). Hầu hết dự án nhỏ chỉ cần CLAUDE.md là đủ.</span>
+        </div>
+    </div>
+
+    <!-- Section 12: Auto Memory -->
+    <div class="section">
+        <h2><span class="num">12</span>
+            <span class="en">Auto Memory — Claude Learns From You</span>
+            <span class="vn">Auto Memory — Claude Tự Học Từ Bạn</span>
+        </h2>
+
+        <p class="section-intro">
+            <span class="en">As you work with Claude, it automatically saves things it learns — like your preferred coding style, build commands, and debugging patterns. This happens in the background without you doing anything.</span>
+            <span class="vn">Khi bạn làm việc với Claude, nó tự động lưu những gì học được — như phong cách code bạn thích, lệnh build, và cách debug. Điều này xảy ra tự động mà bạn không cần làm gì.</span>
+        </p>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="icon">&#129504;</div>
+                <div>
+                    <h3>
+                        <span class="en">How It Works</span>
+                        <span class="vn">Hoạt động Như thế nào</span>
+                    </h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="steps-list">
+                    <div class="step-item">
+                        <div class="step-num">1</div>
+                        <div class="step-text">
+                            <span class="en">You work with Claude normally — no extra steps needed</span>
+                            <span class="vn">Bạn làm việc với Claude bình thường — không cần thêm bước nào</span>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">2</div>
+                        <div class="step-text">
+                            <span class="en">Claude notices useful patterns (e.g., "this user always wants dark theme")</span>
+                            <span class="vn">Claude nhận ra các pattern hữu ích (ví dụ: "người dùng này luôn muốn dark theme")</span>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">3</div>
+                        <div class="step-text">
+                            <span class="en">It saves these notes to memory files on your computer</span>
+                            <span class="vn">Nó lưu các ghi chú này vào file memory trên máy của bạn</span>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">4</div>
+                        <div class="step-text">
+                            <span class="en">Next session, Claude reads these notes and already knows your preferences</span>
+                            <span class="vn">Phiên tiếp theo, Claude đọc các ghi chú này và đã biết sở thích của bạn</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="icon">&#128196;</div>
+                <div>
+                    <h3>
+                        <span class="en">Viewing & Managing Memory</span>
+                        <span class="vn">Xem & Quản lý Bộ nhớ</span>
+                    </h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="cmd-label">
+                    <span class="en">See all loaded memory and rules</span>
+                    <span class="vn">Xem tất cả memory và rules đang load</span>
+                </div>
+                <div class="cmd-box">
+                    <code><span class="prompt">&gt; </span>/memory</code>
+                </div>
+
+                <p class="section-intro" style="margin-top:0.75rem;">
+                    <span class="en">This shows which CLAUDE.md files and rules are loaded, lets you toggle auto memory on/off, and opens the memory folder so you can edit or delete entries.</span>
+                    <span class="vn">Lệnh này hiển thị những file CLAUDE.md và rules nào đang load, cho phép bạn bật/tắt auto memory, và mở thư mục memory để bạn có thể sửa hoặc xóa.</span>
+                </p>
+
+                <div class="cmd-label" style="margin-top:1rem;">
+                    <span class="en">Tell Claude to remember something specific</span>
+                    <span class="vn">Bảo Claude nhớ điều cụ thể</span>
+                </div>
+                <div class="cmd-box">
+                    <code><span class="prompt">&gt; </span><span class="en">Remember that I always want dark theme with blue accents</span><span class="vn">Nhớ rằng tôi luôn muốn dark theme với accent xanh dương</span></code>
+                </div>
+
+                <div class="cmd-label" style="margin-top:0.75rem;">
+                    <span class="en">Save a rule to CLAUDE.md instead</span>
+                    <span class="vn">Lưu quy tắc vào CLAUDE.md thay thế</span>
+                </div>
+                <div class="cmd-box">
+                    <code><span class="prompt">&gt; </span><span class="en">Add to CLAUDE.md: always use Inter font for body text</span><span class="vn">Thêm vào CLAUDE.md: luôn dùng font Inter cho body text</span></code>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box success">
+            <span class="en"><strong>Auto memory is on by default.</strong> You don't need to set anything up. The more you use Claude Code, the better it gets at understanding your preferences.</span>
+            <span class="vn"><strong>Auto memory được bật mặc định.</strong> Bạn không cần thiết lập gì. Bạn càng dùng Claude Code nhiều, nó càng hiểu sở thích của bạn.</span>
+        </div>
+    </div>
+
+    <!-- Section 13: Memory Quick Reference -->
+    <div class="section">
+        <h2><span class="num">13</span>
+            <span class="en">Memory Quick Reference</span>
+            <span class="vn">Tra cứu Nhanh về Bộ nhớ</span>
+        </h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>
+                            <span class="en">I want to...</span>
+                            <span class="vn">Tôi muốn...</span>
+                        </th>
+                        <th>
+                            <span class="en">Use this</span>
+                            <span class="vn">Dùng cái này</span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <span class="en">Give Claude project instructions</span>
+                            <span class="vn">Cho Claude hướng dẫn dự án</span>
+                        </td>
+                        <td><code>./CLAUDE.md</code></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="en">Set personal preferences (all projects)</span>
+                            <span class="vn">Thiết lập sở thích cá nhân (mọi dự án)</span>
+                        </td>
+                        <td><code>~/.claude/CLAUDE.md</code></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="en">Split long instructions into topics</span>
+                            <span class="vn">Tách hướng dẫn dài thành chủ đề</span>
+                        </td>
+                        <td><code>.claude/rules/*.md</code></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="en">Let Claude learn from me automatically</span>
+                            <span class="vn">Để Claude tự học từ tôi</span>
+                        </td>
+                        <td>
+                            <span class="en">Auto memory (on by default)</span>
+                            <span class="vn">Auto memory (bật mặc định)</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="en">See everything Claude remembers</span>
+                            <span class="vn">Xem mọi thứ Claude nhớ</span>
+                        </td>
+                        <td><code>/memory</code></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="en">Auto-generate a CLAUDE.md</span>
+                            <span class="vn">Tự tạo CLAUDE.md</span>
+                        </td>
+                        <td><code>/init</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
     <!-- Page Navigation -->
     <div class="page-nav">
         <a href="vscode.html">
