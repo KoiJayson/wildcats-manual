@@ -169,9 +169,8 @@ body {
 }
 
 .nav-brand img {
-    height: 28px;
-    border-radius: 4px;
-    filter: drop-shadow(0 2px 8px rgba(255, 255, 255, 0.15)) drop-shadow(0 0 12px rgba(230, 55, 98, 0.3));
+    height: 26px;
+    filter: drop-shadow(0 0 10px rgba(230, 55, 98, 0.4));
 }
 
 .nav-links {
