@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Writing Good Prompts — Wildcats Manual</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="lang.js"></script>
+    <style>
+        /* Bad/Good prompt comparison cards */
+        .prompt-bad {
+            background: rgba(255, 68, 102, 0.06);
+            border: 1px solid rgba(255, 68, 102, 0.2);
+            border-radius: 10px;
+            padding: 0.9rem 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .prompt-bad .prompt-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #ff4466;
+            margin-bottom: 0.4rem;
+        }
+        .prompt-bad code {
+            font-family: var(--mono);
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .prompt-good {
+            background: rgba(22, 163, 74, 0.06);
+            border: 1px solid rgba(22, 163, 74, 0.2);
+            border-radius: 10px;
+            padding: 0.9rem 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .prompt-good .prompt-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #4ade80;
+            margin-bottom: 0.4rem;
+        }
+        .prompt-good code {
+            font-family: var(--mono);
+            font-size: 0.82rem;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .prompt-pair:last-child .prompt-good {
+            margin-bottom: 0;
+        }
+
+        /* Use-case cards */
+        .usecase-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--primary-light);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Template placeholder styling */
+        .tpl-slot {
+            color: var(--primary-light);
+        }
+    </style>
+</head>
+<body class="lang-en">
+
+<div class="bg-gradient">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+</div>
+<div class="bg-noise"></div>
+
+<!-- Navigation -->
+<nav class="top-nav">
+    <div class="top-nav-inner">
+        <a href="index.html" class="nav-brand"><img src="assets/wildcats-logo.png" alt="Wildcats AI Studio"></a>
+        <div style="display:flex; align-items:center;">
+            <div class="nav-links">
+                <a href="index.html">
+                    <span class="en">Home</span>
+                    <span class="vn">Trang chủ</span>
+                </a>
+                <a href="terminal.html">Terminal</a>
+                <a href="vscode.html">VS Code</a>
+                <a href="claude-code.html">Claude Code</a>
+                <a href="prompting.html" class="active">
+                    <span class="en">Prompting</span>
+                    <span class="vn">Viết Prompt</span>
+                </a>
+                <a href="troubleshooting.html">
+                    <span class="en">Help</span>
+                    <span class="vn">Trợ giúp</span>
+                </a>
+            </div>
+            <div class="lang-toggle">
+                <button class="lang-btn active" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="vn">VN</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Page Content -->
+<div class="page">
+
+    <div class="page-header">
+        <div class="badge">Chapter 4</div>
+        <h1>
+            <span class="en">Writing <em>Good Prompts</em></span>
+            <span class="vn">Viết <em>Prompt Hiệu Quả</em></span>
+        </h1>
+        <p>
+            <span class="en">The better your instructions, the better Claude's results. Learn the simple formula that makes every prompt clear and effective.</span>
+            <span class="vn">Hướng dẫn càng rõ ràng, kết quả của Claude càng tốt. Học công thức đơn giản giúp mọi prompt đều hiệu quả.</span>
+        </p>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- Section 01: The Prompt Formula               -->
+    <!-- ============================================ -->
+    <div class="section">
+        <h2><span class="num">01</span>
+            <span class="en">The Prompt Formula</span>
+            <span class="vn">Công thức Viết Prompt</span>
+        </h2>
+
+        <p class="section-intro">
+            <span class="en">A great prompt has up to four parts. Think of it like giving directions to a very capable assistant — the clearer you are, the better the result.</span>
+            <span class="vn">Một prompt tốt có thể có bốn phần. Hãy nghĩ như bạn đang chỉ dẫn cho một trợ lý rất giỏi — bạn càng rõ ràng, kết quả càng tốt.</span>
+        </p>
+
+        <!-- SVG: WHAT + WHERE + HOW + VERIFY diagram -->
+        <div class="diagram-wrap">
+            <svg viewBox="0 0 580 320" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-width:580px;">
+                <!-- Background rounded rect -->
+                <rect x="10" y="10" width="560" height="300" rx="12" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+
+                <!-- Title -->
+                <text x="290" y="42" text-anchor="middle" fill="#FF4D7A" font-family="Inter, sans-serif" font-size="13" font-weight="800" letter-spacing="0.1em">
+                    <tspan class="en">THE PROMPT FORMULA</tspan>
+                    <tspan class="vn">CÔNG THỨC PROMPT</tspan>
+                </text>
+
+                <!-- WHAT box -->
+                <rect x="40" y="70" width="230" height="90" rx="10" fill="rgba(230,55,98,0.12)" stroke="#E63762" stroke-width="1.5"/>
+                <text x="155" y="96" text-anchor="middle" fill="#FF4D7A" font-family="Inter, sans-serif" font-size="16" font-weight="800">WHAT</text>
+                <text x="155" y="116" text-anchor="middle" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="11">
+                    <tspan class="en">What do you want Claude to do?</tspan>
+                    <tspan class="vn">Bạn muốn Claude làm gì?</tspan>
+                </text>
+                <text x="155" y="146" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-family="SF Mono, monospace" font-size="10" font-style="italic">
+                    <tspan class="en">"Create a contact page..."</tspan>
+                    <tspan class="vn">"Tạo trang liên hệ..."</tspan>
+                </text>
+
+                <!-- WHERE box -->
+                <rect x="310" y="70" width="230" height="90" rx="10" fill="rgba(59,130,246,0.1)" stroke="#3b82f6" stroke-width="1.5"/>
+                <text x="425" y="96" text-anchor="middle" fill="#60a5fa" font-family="Inter, sans-serif" font-size="16" font-weight="800">WHERE</text>
+                <text x="425" y="116" text-anchor="middle" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="11">
+                    <tspan class="en">Which file or section?</tspan>
+                    <tspan class="vn">File nào hoặc phần nào?</tspan>
+                </text>
+                <text x="425" y="146" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-family="SF Mono, monospace" font-size="10" font-style="italic">
+                    <tspan class="en">"...in index.html"</tspan>
+                    <tspan class="vn">"...trong index.html"</tspan>
+                </text>
+
+                <!-- Arrow from WHAT to WHERE -->
+                <line x1="270" y1="115" x2="310" y2="115" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+
+                <!-- HOW box -->
+                <rect x="40" y="190" width="230" height="90" rx="10" fill="rgba(234,179,8,0.1)" stroke="#eab308" stroke-width="1.5"/>
+                <text x="155" y="216" text-anchor="middle" fill="#facc15" font-family="Inter, sans-serif" font-size="16" font-weight="800">HOW</text>
+                <text x="155" y="236" text-anchor="middle" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="11">
+                    <tspan class="en">Any specific requirements?</tspan>
+                    <tspan class="vn">Yêu cầu cụ thể nào?</tspan>
+                </text>
+                <text x="155" y="266" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-family="SF Mono, monospace" font-size="10" font-style="italic">
+                    <tspan class="en">"...dark theme, 3 columns"</tspan>
+                    <tspan class="vn">"...giao diện tối, 3 cột"</tspan>
+                </text>
+
+                <!-- VERIFY box -->
+                <rect x="310" y="190" width="230" height="90" rx="10" fill="rgba(22,163,74,0.1)" stroke="#16a34a" stroke-width="1.5"/>
+                <text x="425" y="216" text-anchor="middle" fill="#4ade80" font-family="Inter, sans-serif" font-size="16" font-weight="800">VERIFY</text>
+                <text x="425" y="236" text-anchor="middle" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="11">
+                    <tspan class="en">How should Claude check?</tspan>
+                    <tspan class="vn">Claude kiểm tra thế nào?</tspan>
+                </text>
+                <text x="425" y="266" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-family="SF Mono, monospace" font-size="10" font-style="italic">
+                    <tspan class="en">"...make sure it's responsive"</tspan>
+                    <tspan class="vn">"...đảm bảo hiển thị tốt trên điện thoại"</tspan>
+                </text>
+
+                <!-- Arrows -->
+                <line x1="270" y1="235" x2="310" y2="235" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+                <line x1="155" y1="160" x2="155" y2="190" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+                <line x1="425" y1="160" x2="425" y2="190" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+
+                <!-- Arrowhead marker -->
+                <defs>
+                    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+                        <polygon points="0 0, 8 3, 0 6" fill="rgba(255,255,255,0.3)"/>
+                    </marker>
+                </defs>
+            </svg>
+        </div>
+
+        <div class="info-box tip">
+            <span class="en"><strong>Not every prompt needs all four parts.</strong> Simple tasks just need WHAT: "Make the title bigger." But for complex tasks, the more detail you give, the better the result.</span>
+            <span class="vn"><strong>Không phải prompt nào cũng cần đủ bốn phần.</strong> Việc đơn giản chỉ cần GÌ: "Làm tiêu đề lớn hơn." Nhưng với việc phức tạp, bạn càng chi tiết, kết quả càng tốt.</span>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- Section 02: Good vs Bad Prompts              -->
+    <!-- ============================================ -->
+    <div class="section">
+        <h2><span class="num">02</span>
+            <span class="en">Good vs Bad Prompts</span>
+            <span class="vn">Prompt Tốt và Prompt Xấu</span>
+        </h2>
+
+        <p class="section-intro">
+            <span class="en">See the difference? Vague prompts get vague results. Specific prompts get exactly what you want.</span>
+            <span class="vn">Thấy sự khác biệt chưa? Prompt mơ hồ sẽ cho kết quả mơ hồ. Prompt cụ thể sẽ cho đúng thứ bạn muốn.</span>
+        </p>
+
+        <div class="card">
+            <div class="card-body">
+                <!-- Pair 1 -->
+                <div class="prompt-pair">
+                    <div class="prompt-bad">
+                        <div class="prompt-label">
+                            <span class="en">Vague</span>
+                            <span class="vn">Mơ hồ</span>
+                        </div>
+                        <code>"Make it look better"</code>
+                    </div>
+                    <div class="prompt-good">
+                        <div class="prompt-label">
+                            <span class="en">Specific</span>
+                            <span class="vn">Cụ thể</span>
+                        </div>
+                        <code>"Change the background color of the header in index.html to dark blue (#1a1a2e)"</code>
+                    </div>
+                </div>
+
+                <!-- Pair 2 -->
+                <div class="prompt-pair">
+                    <div class="prompt-bad">
+                        <div class="prompt-label">
+                            <span class="en">Vague</span>
+                            <span class="vn">Mơ hồ</span>
+                        </div>
+                        <code>"Fix the bug"</code>
+                    </div>
+                    <div class="prompt-good">
+                        <div class="prompt-label">
+                            <span class="en">Specific</span>
+                            <span class="vn">Cụ thể</span>
+                        </div>
+                        <code>"The contact form in contact.html doesn't submit — the submit button has no click handler. Add a form submission handler"</code>
+                    </div>
+                </div>
+
+                <!-- Pair 3 -->
+                <div class="prompt-pair">
+                    <div class="prompt-bad">
+                        <div class="prompt-label">
+                            <span class="en">Vague</span>
+                            <span class="vn">Mơ hồ</span>
+                        </div>
+                        <code>"Build me a website"</code>
+                    </div>
+                    <div class="prompt-good">
+                        <div class="prompt-label">
+                            <span class="en">Specific</span>
+                            <span class="vn">Cụ thể</span>
+                        </div>
+                        <code>"Create a simple landing page for a bakery called 'Sweet Dreams' with: a hero section with the shop name, a menu section with 3 items, and a contact section with phone and address"</code>
+                    </div>
+                </div>
+
+                <!-- Pair 4 -->
+                <div class="prompt-pair">
+                    <div class="prompt-bad">
+                        <div class="prompt-label">
+                            <span class="en">Vague</span>
+                            <span class="vn">Mơ hồ</span>
+                        </div>
+                        <code>"Add a feature"</code>
+                    </div>
+                    <div class="prompt-good">
+                        <div class="prompt-label">
+                            <span class="en">Specific</span>
+                            <span class="vn">Cụ thể</span>
+                        </div>
+                        <code>"Add a search bar at the top of products.html that filters the product list as the user types"</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- Section 03: Prompts for Common Tasks         -->
+    <!-- ============================================ -->
+    <div class="section">
+        <h2><span class="num">03</span>
+            <span class="en">Prompts for Common Tasks</span>
+            <span class="vn">Prompt cho các Công việc Thường gặp</span>
+        </h2>
+
+        <p class="section-intro">
+            <span class="en">Here are ready-to-use prompts for the most common things you'll ask Claude to do. Customize the details in brackets for your project.</span>
+            <span class="vn">Đây là các prompt sẵn sàng sử dụng cho những việc phổ biến nhất bạn sẽ nhờ Claude làm. Tùy chỉnh các chi tiết trong ngoặc cho dự án của bạn.</span>
+        </p>
+
+        <!-- Creating something new -->
+        <div class="card">
+            <div class="card-header">
+                <div class="icon">&#10010;</div>
+                <div>
+                    <h3>
+                        <span class="en">Creating something new</span>
+                        <span class="vn">Tạo thứ gì đó mới</span>
+                    </h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="cmd-box">
+                    <code>Create a simple HTML page for my <span class="tpl-slot">[business type]</span> with a hero section, about section, and contact form. Use a modern dark theme.</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Editing existing files -->
+        <div class="card">
+            <div class="card-header">
+                <div class="icon">&#9998;</div>
+                <div>
+                    <h3>
+                        <span class="en">Editing existing files</span>
+                        <span class="vn">Chỉnh sửa file có sẵn</span>
+                    </h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="cmd-box">
+                    <code>In index.html, change the phone number in the footer to 0909-123-456 and update the address to 123 Main Street</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Understanding code -->
+        <div class="card">
+            <div class="card-header">
+                <div class="icon">&#128218;</div>
+                <div>
+                    <h3>
+                        <span class="en">Understanding code</span>
+                        <span class="vn">Hiểu mã nguồn</span>
+                    </h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="cmd-box">
+                    <code>Explain what the code in script.js does. I'm not a developer — explain it like I'm a business owner.</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fixing issues -->
+        <div class="card">
+            <div class="card-header">
+                <div class="icon">&#128295;</div>
+                <div>
+                    <h3>
+                        <span class="en">Fixing issues</span>
+                        <span class="vn">Sửa lỗi</span>
+                    </h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="cmd-box">
+                    <code>The image on the homepage isn't showing. Check index.html and tell me what's wrong, then fix it.</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Adding features -->
+        <div class="card">
+            <div class="card-header">
+                <div class="icon">&#10024;</div>
+                <div>
+                    <h3>
+                        <span class="en">Adding features</span>
+                        <span class="vn">Thêm tính năng</span>
+                    </h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="cmd-box">
+                    <code>Add a photo gallery section to index.html after the about section. Use a 3-column grid layout with placeholder images.</code>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- Section 04: Tips & Tricks                    -->
+    <!-- ============================================ -->
+    <div class="section">
+        <h2><span class="num">04</span>
+            <span class="en">Tips &amp; Tricks</span>
+            <span class="vn">Mẹo và Thủ thuật</span>
+        </h2>
+
+        <p class="section-intro">
+            <span class="en">Small habits that make a big difference when working with Claude Code.</span>
+            <span class="vn">Những thói quen nhỏ tạo ra sự khác biệt lớn khi làm việc với Claude Code.</span>
+        </p>
+
+        <div class="card">
+            <div class="card-body">
+                <div class="steps-list">
+                    <div class="step-item">
+                        <div class="step-num">1</div>
+                        <div class="step-text">
+                            <span class="en"><strong>Start simple, then add details</strong> — don't write a huge prompt on the first try. Say what you want, see what Claude does, then refine.</span>
+                            <span class="vn"><strong>Bắt đầu đơn giản, thêm chi tiết sau</strong> — đừng viết prompt dài ngay từ đầu. Nói bạn muốn gì, xem Claude làm gì, rồi chỉnh sửa.</span>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">2</div>
+                        <div class="step-text">
+                            <span class="en"><strong>If Claude gets confused,</strong> try <code class="inline">/compact</code> or <code class="inline">/clear</code> and rephrase your request in a new way.</span>
+                            <span class="vn"><strong>Nếu Claude bị nhầm lẫn,</strong> thử <code class="inline">/compact</code> hoặc <code class="inline">/clear</code> và diễn đạt lại yêu cầu theo cách khác.</span>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">3</div>
+                        <div class="step-text">
+                            <span class="en"><strong>Reference specific files by name:</strong> say "in index.html" not "in the main file." Claude knows your project's file names.</span>
+                            <span class="vn"><strong>Gọi tên file cụ thể:</strong> nói "trong index.html" thay vì "trong file chính." Claude biết tên các file trong dự án của bạn.</span>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">4</div>
+                        <div class="step-text">
+                            <span class="en"><strong>Ask Claude to explain before changing:</strong> "What does this code do?" then "OK, now change it to..." This gives you control.</span>
+                            <span class="vn"><strong>Nhờ Claude giải thích trước khi thay đổi:</strong> "Đoạn code này làm gì?" rồi "OK, bây giờ hãy đổi nó thành..." Điều này giúp bạn kiểm soát.</span>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">5</div>
+                        <div class="step-text">
+                            <span class="en"><strong>Use follow-up prompts:</strong> after Claude creates something, just say "Make the font bigger" or "Change the color to blue." No need to repeat everything.</span>
+                            <span class="vn"><strong>Dùng prompt tiếp nối:</strong> sau khi Claude tạo xong, chỉ cần nói "Làm font chữ to hơn" hoặc "Đổi màu thành xanh." Không cần nhắc lại mọi thứ.</span>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">6</div>
+                        <div class="step-text">
+                            <span class="en"><strong>Ask Claude to commit:</strong> "Commit my changes with message 'added contact form'" saves your work with a description of what changed.</span>
+                            <span class="vn"><strong>Nhờ Claude commit:</strong> "Commit thay đổi của tôi với message 'đã thêm form liên hệ'" sẽ lưu công việc với mô tả những gì đã thay đổi.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- Section 05: Prompt Templates                 -->
+    <!-- ============================================ -->
+    <div class="section">
+        <h2><span class="num">05</span>
+            <span class="en">Prompt Templates</span>
+            <span class="vn">Mẫu Prompt Sẵn Sàng</span>
+        </h2>
+
+        <p class="section-intro">
+            <span class="en">Copy-paste these templates and fill in the blanks. Replace the <span style="color:var(--primary-light);">[bracketed parts]</span> with your own details.</span>
+            <span class="vn">Sao chép các mẫu này và điền vào chỗ trống. Thay thế các <span style="color:var(--primary-light);">[phần trong ngoặc]</span> bằng chi tiết của bạn.</span>
+        </p>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="icon">&#128203;</div>
+                <div>
+                    <h3>
+                        <span class="en">Ready-to-use Templates</span>
+                        <span class="vn">Mẫu Sẵn Sàng Sử Dụng</span>
+                    </h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="cmd-label">
+                    <span class="en">Create a new page</span>
+                    <span class="vn">Tạo trang mới</span>
+                </div>
+                <div class="cmd-box">
+                    <code>Create a <span class="tpl-slot">[type]</span> page for <span class="tpl-slot">[business]</span> with <span class="tpl-slot">[feature 1]</span>, <span class="tpl-slot">[feature 2]</span>, and <span class="tpl-slot">[feature 3]</span></code>
+                </div>
+
+                <div class="cmd-label" style="margin-top:1rem;">
+                    <span class="en">Edit something</span>
+                    <span class="vn">Chỉnh sửa nội dung</span>
+                </div>
+                <div class="cmd-box">
+                    <code>In <span class="tpl-slot">[filename]</span>, change <span class="tpl-slot">[what]</span> to <span class="tpl-slot">[new value]</span></code>
+                </div>
+
+                <div class="cmd-label" style="margin-top:1rem;">
+                    <span class="en">Understand code</span>
+                    <span class="vn">Hiểu mã nguồn</span>
+                </div>
+                <div class="cmd-box">
+                    <code>Explain <span class="tpl-slot">[filename]</span> to me simply — I'm not a developer</code>
+                </div>
+
+                <div class="cmd-label" style="margin-top:1rem;">
+                    <span class="en">Fix a problem</span>
+                    <span class="vn">Sửa lỗi</span>
+                </div>
+                <div class="cmd-box">
+                    <code>The <span class="tpl-slot">[thing]</span> in <span class="tpl-slot">[filename]</span> is broken. Fix it.</code>
+                </div>
+
+                <div class="cmd-label" style="margin-top:1rem;">
+                    <span class="en">Add a feature</span>
+                    <span class="vn">Thêm tính năng</span>
+                </div>
+                <div class="cmd-box">
+                    <code>Add <span class="tpl-slot">[feature]</span> to <span class="tpl-slot">[filename]</span> after the <span class="tpl-slot">[section]</span> section</code>
+                </div>
+
+                <div class="cmd-label" style="margin-top:1rem;">
+                    <span class="en">Save your work</span>
+                    <span class="vn">Lưu công việc</span>
+                </div>
+                <div class="cmd-box">
+                    <code>Commit my changes with the message '<span class="tpl-slot">[description]</span>'</code>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box success">
+            <span class="en"><strong>You're ready!</strong> With these templates and the WHAT + WHERE + HOW + VERIFY formula, you can get Claude to do almost anything. Start simple and build up from there.</span>
+            <span class="vn"><strong>Bạn đã sẵn sàng!</strong> Với các mẫu này và công thức GÌ + Ở ĐÂU + THẾ NÀO + KIỂM TRA, bạn có thể nhờ Claude làm hầu hết mọi thứ. Bắt đầu đơn giản và phát triển từ đó.</span>
+        </div>
+    </div>
+
+    <!-- Page Navigation -->
+    <div class="page-nav">
+        <a href="claude-code.html">
+            <span class="label">
+                <span class="en">Back</span>
+                <span class="vn">Quay lại</span>
+            </span>
+            <span class="title">
+                <span class="en">&larr; Claude Code</span>
+                <span class="vn">&larr; Claude Code</span>
+            </span>
+        </a>
+        <a href="project-setup.html" class="next">
+            <span class="label">
+                <span class="en">Next</span>
+                <span class="vn">Tiếp theo</span>
+            </span>
+            <span class="title">
+                <span class="en">Project Setup &rarr;</span>
+                <span class="vn">Thiết lập Dự án &rarr;</span>
+            </span>
+        </a>
+    </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <p>
+        <a href="https://wildcats.global">Wildcats</a>
+        &nbsp;&middot;&nbsp;
+        <span class="en">AI Integration for Business</span>
+        <span class="vn">Tích hợp AI cho Doanh nghiệp</span>
+    </p>
+</footer>
+
+</body>
+</html>

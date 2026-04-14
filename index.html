@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wildcats Manual — Claude Code for Business</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="lang.js"></script>
+</head>
+<body class="lang-en">
+
+<div class="bg-gradient">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+</div>
+<div class="bg-noise"></div>
+
+<!-- Navigation -->
+<nav class="top-nav">
+    <div class="top-nav-inner">
+        <a href="index.html" class="nav-brand"><img src="assets/wildcats-logo.png" alt="Wildcats AI Studio"></a>
+        <div style="display:flex; align-items:center;">
+            <div class="nav-links">
+                <a href="index.html" class="active">
+                    <span class="en">Home</span>
+                    <span class="vn">Trang chủ</span>
+                </a>
+                <a href="terminal.html">Terminal</a>
+                <a href="vscode.html">VS Code</a>
+                <a href="claude-code.html">Claude Code</a>
+                <a href="prompting.html">
+                    <span class="en">Prompting</span>
+                    <span class="vn">Viết Prompt</span>
+                </a>
+                <a href="troubleshooting.html">
+                    <span class="en">Help</span>
+                    <span class="vn">Trợ giúp</span>
+                </a>
+            </div>
+            <div class="lang-toggle">
+                <button class="lang-btn active" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="vn">VN</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Page Content -->
+<div class="page page-center">
+
+    <div class="page-header" style="text-align:center;">
+        <div class="badge">User Manual</div>
+        <h1>
+            <span class="en">Your Guide to <em>Claude Code</em></span>
+            <span class="vn">Hướng dẫn sử dụng <em>Claude Code</em></span>
+        </h1>
+        <p style="margin:0 auto;">
+            <span class="en">Everything you need to go from zero to building with AI. No coding experience required.</span>
+            <span class="vn">Tất cả những gì bạn cần để bắt đầu xây dựng với AI. Không cần kinh nghiệm lập trình.</span>
+        </p>
+    </div>
+
+    <!-- Setup link -->
+    <div class="info-box tip" style="text-align:center; margin-bottom:2rem; max-width:480px;">
+        <span class="en"><strong>First time?</strong> Start with the <a href="https://chunin1103.github.io/wildcats-setup/" style="color:var(--primary-light);">installation guide</a> to get everything set up in 60 seconds.</span>
+        <span class="vn"><strong>Lần đầu?</strong> Bắt đầu với <a href="https://chunin1103.github.io/wildcats-setup/" style="color:var(--primary-light);">hướng dẫn cài đặt</a> để thiết lập mọi thứ trong 60 giây.</span>
+    </div>
+
+    <!-- Guide Cards -->
+    <div class="guide-grid" style="width:100%; max-width:520px;">
+
+        <a href="terminal.html" class="guide-card">
+            <div class="card-icon">&#9000;</div>
+            <div class="card-info">
+                <h3>
+                    <span class="en">The Terminal Panel</span>
+                    <span class="vn">Panel Terminal</span>
+                </h3>
+                <p>
+                    <span class="en">The text panel at the bottom of VS Code — commands, navigation, errors</span>
+                    <span class="vn">Panel chữ ở phía dưới VS Code — lệnh, di chuyển, xử lý lỗi</span>
+                </p>
+            </div>
+            <span class="arrow">&rarr;</span>
+        </a>
+
+        <a href="vscode.html" class="guide-card">
+            <div class="card-icon">&#9998;</div>
+            <div class="card-info">
+                <h3>
+                    <span class="en">VS Code Basics</span>
+                    <span class="vn">Cơ bản về VS Code</span>
+                </h3>
+                <p>
+                    <span class="en">Open projects, explore files, use the built-in terminal</span>
+                    <span class="vn">Mở dự án, duyệt file, sử dụng terminal tích hợp</span>
+                </p>
+            </div>
+            <span class="arrow">&rarr;</span>
+        </a>
+
+        <a href="claude-code.html" class="guide-card">
+            <div class="card-icon">&#10038;</div>
+            <div class="card-info">
+                <h3>
+                    <span class="en">Using Claude Code</span>
+                    <span class="vn">Sử dụng Claude Code</span>
+                </h3>
+                <p>
+                    <span class="en">Start sessions, review changes, manage context</span>
+                    <span class="vn">Bắt đầu phiên, xem thay đổi, quản lý context</span>
+                </p>
+            </div>
+            <span class="arrow">&rarr;</span>
+        </a>
+
+        <a href="prompting.html" class="guide-card">
+            <div class="card-icon">&#9997;</div>
+            <div class="card-info">
+                <h3>
+                    <span class="en">Writing Good Prompts</span>
+                    <span class="vn">Viết Prompt Hiệu Quả</span>
+                </h3>
+                <p>
+                    <span class="en">The WHAT + WHERE + HOW + VERIFY formula with examples</span>
+                    <span class="vn">Công thức GÌ + Ở ĐÂU + THẾ NÀO + KIỂM TRA với ví dụ</span>
+                </p>
+            </div>
+            <span class="arrow">&rarr;</span>
+        </a>
+
+        <a href="project-setup.html" class="guide-card">
+            <div class="card-icon">&#128736;</div>
+            <div class="card-info">
+                <h3>
+                    <span class="en">Project Setup</span>
+                    <span class="vn">Thiết lập Dự án</span>
+                </h3>
+                <p>
+                    <span class="en">CLAUDE.md, project structure, teaching Claude your context</span>
+                    <span class="vn">CLAUDE.md, cấu trúc dự án, cung cấp context cho Claude</span>
+                </p>
+            </div>
+            <span class="arrow">&rarr;</span>
+        </a>
+
+        <a href="troubleshooting.html" class="guide-card">
+            <div class="card-icon">&#128300;</div>
+            <div class="card-info">
+                <h3>
+                    <span class="en">Troubleshooting</span>
+                    <span class="vn">Xử lý Sự cố</span>
+                </h3>
+                <p>
+                    <span class="en">Common issues and how to fix them</span>
+                    <span class="vn">Các vấn đề thường gặp và cách khắc phục</span>
+                </p>
+            </div>
+            <span class="arrow">&rarr;</span>
+        </a>
+
+    </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <p>
+        <a href="https://wildcats.global" style="color:var(--text-secondary);">Wildcats</a>
+        &nbsp;&middot;&nbsp;
+        <span class="en">AI Integration for Business</span>
+        <span class="vn">Tích hợp AI cho Doanh nghiệp</span>
+    </p>
+</footer>
+
+</body>
+</html>

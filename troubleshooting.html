@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Troubleshooting — Wildcats Manual</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="lang.js"></script>
+</head>
+<body class="lang-en">
+
+<div class="bg-gradient">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+</div>
+<div class="bg-noise"></div>
+
+<!-- Navigation -->
+<nav class="top-nav">
+    <div class="top-nav-inner">
+        <a href="index.html" class="nav-brand"><img src="assets/wildcats-logo.png" alt="Wildcats AI Studio"></a>
+        <div style="display:flex; align-items:center;">
+            <div class="nav-links">
+                <a href="index.html">
+                    <span class="en">Home</span>
+                    <span class="vn">Trang chủ</span>
+                </a>
+                <a href="terminal.html">Terminal</a>
+                <a href="vscode.html">VS Code</a>
+                <a href="claude-code.html">Claude Code</a>
+                <a href="prompting.html">
+                    <span class="en">Prompting</span>
+                    <span class="vn">Viết Prompt</span>
+                </a>
+                <a href="troubleshooting.html" class="active">
+                    <span class="en">Help</span>
+                    <span class="vn">Trợ giúp</span>
+                </a>
+            </div>
+            <div class="lang-toggle">
+                <button class="lang-btn active" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="vn">VN</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Page Content -->
+<div class="page">
+
+    <div class="page-header">
+        <div class="badge">Chapter 6</div>
+        <h1>
+            <span class="en"><em>Troubleshooting</em></span>
+            <span class="vn">Xử lý <em>Sự cố</em></span>
+        </h1>
+        <p>
+            <span class="en">Common problems and how to fix them. Don't worry — most issues have a simple one-line solution.</span>
+            <span class="vn">Các vấn đề thường gặp và cách khắc phục. Đừng lo — hầu hết các vấn đề đều có giải pháp đơn giản.</span>
+        </p>
+    </div>
+
+    <!-- Section 1: Quick Fixes -->
+    <div class="section">
+        <h2><span class="num">01</span>
+            <span class="en">Quick Fixes</span>
+            <span class="vn">Khắc phục Nhanh</span>
+        </h2>
+
+        <p class="section-intro">
+            <span class="en">Most problems have a one-line fix. Find your issue below and try the solution:</span>
+            <span class="vn">Hầu hết các vấn đề đều có cách fix một dòng. Tìm vấn đề của bạn bên dưới và thử giải pháp:</span>
+        </p>
+
+        <div class="card">
+            <div class="card-body">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>
+                                    <span class="en">Problem</span>
+                                    <span class="vn">Vấn đề</span>
+                                </th>
+                                <th>
+                                    <span class="en">Fix</span>
+                                    <span class="vn">Cách fix</span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <span class="en">Claude is slow or confused</span>
+                                    <span class="vn">Claude chậm hoặc bị loạn</span>
+                                </td>
+                                <td>
+                                    <span class="en">Type <code>/compact</code> to compress context</span>
+                                    <span class="vn">Gõ <code>/compact</code> để nén context</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="en">I want to start over</span>
+                                    <span class="vn">Tôi muốn bắt đầu lại</span>
+                                </td>
+                                <td>
+                                    <span class="en">Type <code>/clear</code> for a fresh conversation</span>
+                                    <span class="vn">Gõ <code>/clear</code> để bắt đầu cuộc hội thoại mới</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="en">Claude won't stop</span>
+                                    <span class="vn">Claude không dừng lại</span>
+                                </td>
+                                <td>
+                                    <span class="en">Press <kbd>Ctrl</kbd> + <kbd>C</kbd> to cancel</span>
+                                    <span class="vn">Nhấn <kbd>Ctrl</kbd> + <kbd>C</kbd> để huỷ</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="en">Terminal disappeared</span>
+                                    <span class="vn">Terminal biến mất</span>
+                                </td>
+                                <td>
+                                    <span class="en">Press <kbd>Ctrl</kbd> + <kbd>`</kbd> to toggle it</span>
+                                    <span class="vn">Nhấn <kbd>Ctrl</kbd> + <kbd>`</kbd> để bật/tắt</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="en">Can't type in terminal</span>
+                                    <span class="vn">Không gõ được trong terminal</span>
+                                </td>
+                                <td>
+                                    <span class="en">Click inside the terminal panel first</span>
+                                    <span class="vn">Click vào bên trong panel terminal trước</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="en">Claude says "command not found"</span>
+                                    <span class="vn">Claude báo "command not found"</span>
+                                </td>
+                                <td>
+                                    <span class="en">Check spelling, or run the <a href="https://chunin1103.github.io/wildcats-setup/" style="color:var(--primary-light);">installation guide</a> again</span>
+                                    <span class="vn">Kiểm tra chính tả, hoặc chạy lại <a href="https://chunin1103.github.io/wildcats-setup/" style="color:var(--primary-light);">hướng dẫn cài đặt</a></span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 2: Claude Code won't start -->
+    <div class="section">
+        <h2><span class="num">02</span>
+            <span class="en">"Claude Code won't start"</span>
+            <span class="vn">"Claude Code không chạy được"</span>
+        </h2>
+
+        <p class="section-intro">
+            <span class="en">If you type <code class="inline">claude</code> and nothing happens, or you get an error, follow these steps:</span>
+            <span class="vn">Nếu bạn gõ <code class="inline">claude</code> mà không có gì xảy ra, hoặc bị lỗi, hãy làm theo các bước sau:</span>
+        </p>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="icon">&#9888;</div>
+                <div>
+                    <h3>
+                        <span class="en">Step-by-step fix</span>
+                        <span class="vn">Cách khắc phục từng bước</span>
+                    </h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="steps-list">
+                    <div class="step-item">
+                        <div class="step-num">1</div>
+                        <div class="step-text">
+                            <span class="en">Make sure you ran the installation script: <a href="https://chunin1103.github.io/wildcats-setup/" style="color:var(--primary-light);">chunin1103.github.io/wildcats-setup</a></span>
+                            <span class="vn">Đảm bảo bạn đã chạy script cài đặt: <a href="https://chunin1103.github.io/wildcats-setup/" style="color:var(--primary-light);">chunin1103.github.io/wildcats-setup</a></span>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">2</div>
+                        <div class="step-text">
+                            <span class="en"><strong>Close and reopen VS Code</strong> — sometimes needed after install for changes to take effect</span>
+                            <span class="vn"><strong>Đóng và mở lại VS Code</strong> — đôi khi cần thiết sau khi cài đặt để các thay đổi có hiệu lực</span>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">3</div>
+                        <div class="step-text">
+                            <span class="en">In terminal, type <code class="inline">claude --version</code> — if it shows a version number, it's installed</span>
+                            <span class="vn">Trong terminal, gõ <code class="inline">claude --version</code> — nếu hiện số phiên bản thì đã cài đặt thành công</span>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">4</div>
+                        <div class="step-text">
+                            <span class="en">If "command not found": the install may not have completed. Run the <a href="https://chunin1103.github.io/wildcats-setup/" style="color:var(--primary-light);">setup</a> again.</span>
+                            <span class="vn">Nếu báo "command not found": việc cài đặt có thể chưa hoàn tất. Chạy lại <a href="https://chunin1103.github.io/wildcats-setup/" style="color:var(--primary-light);">cài đặt</a> lần nữa.</span>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">5</div>
+                        <div class="step-text">
+                            <span class="en">Try opening a new terminal: <strong>Terminal &gt; New Terminal</strong> from the VS Code menu bar</span>
+                            <span class="vn">Thử mở terminal mới: <strong>Terminal &gt; New Terminal</strong> từ thanh menu VS Code</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cmd-box">
+            <div class="cmd-label">
+                <span class="en">Check if Claude Code is installed</span>
+                <span class="vn">Kiểm tra Claude Code đã cài chưa</span>
+            </div>
+            <code><span class="prompt">$ </span>claude --version<br><span class="comment">1.0.12   <span class="en">&larr; If you see a number like this, you're good!</span><span class="vn">&larr; Nếu bạn thấy số như này, bạn đã sẵn sàng!</span></span></code>
+        </div>
+    </div>
+
+    <!-- Section 3: Claude doesn't understand my project -->
+    <div class="section">
+        <h2><span class="num">03</span>
+            <span class="en">"Claude doesn't understand my project"</span>
+            <span class="vn">"Claude không hiểu dự án của tôi"</span>
+        </h2>
+
+        <p class="section-intro">
+            <span class="en">Claude needs context about your project to help effectively. Here's how to make sure it knows what's going on:</span>
+            <span class="vn">Claude cần context về dự án của bạn để hỗ trợ hiệu quả. Đây là cách đảm bảo Claude hiểu rõ:</span>
+        </p>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="icon">&#128161;</div>
+                <div>
+                    <h3>
+                        <span class="en">Three things to check</span>
+                        <span class="vn">Ba điều cần kiểm tra</span>
+                    </h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="steps-list">
+                    <div class="step-item">
+                        <div class="step-num">1</div>
+                        <div class="step-text">
+                            <span class="en"><strong>Create a CLAUDE.md file</strong> in your project root. This file tells Claude about your project, tech stack, and rules. See the <a href="project-setup.html" style="color:var(--primary-light);">Project Setup</a> chapter for details.</span>
+                            <span class="vn"><strong>Tạo file CLAUDE.md</strong> trong thư mục gốc dự án. File này cho Claude biết về dự án, công nghệ, và các quy tắc. Xem chương <a href="project-setup.html" style="color:var(--primary-light);">Thiết lập Dự án</a> để biết chi tiết.</span>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">2</div>
+                        <div class="step-text">
+                            <span class="en"><strong>Make sure you opened the project FOLDER in VS Code</strong> (not just a single file). Go to <strong>File &gt; Open Folder</strong> and select your entire project directory.</span>
+                            <span class="vn"><strong>Đảm bảo bạn đã mở THƯ MỤC dự án trong VS Code</strong> (không chỉ một file đơn lẻ). Vào <strong>File &gt; Open Folder</strong> và chọn toàn bộ thư mục dự án.</span>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">3</div>
+                        <div class="step-text">
+                            <span class="en"><strong>Tell Claude which files to look at:</strong> "Read index.html and tell me what it does"</span>
+                            <span class="vn"><strong>Chỉ cho Claude biết cần đọc file nào:</strong> "Đọc file index.html và cho tôi biết nó làm gì"</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box tip">
+            <span class="en"><strong>Tip:</strong> The more specific you are about file names and locations, the better Claude can help. Instead of "fix the homepage", say "fix the header in index.html".</span>
+            <span class="vn"><strong>Mẹo:</strong> Bạn càng cụ thể về tên file và vị trí, Claude càng hỗ trợ tốt hơn. Thay vì nói "sửa trang chủ", hãy nói "sửa phần header trong file index.html".</span>
+        </div>
+    </div>
+
+    <!-- Section 4: Claude made a mistake -->
+    <div class="section">
+        <h2><span class="num">04</span>
+            <span class="en">"Claude made a mistake"</span>
+            <span class="vn">"Claude làm sai"</span>
+        </h2>
+
+        <p class="section-intro">
+            <span class="en">Don't panic — you're always in control. Here's how to handle it depending on when you caught the mistake:</span>
+            <span class="vn">Đừng hoảng — bạn luôn nắm quyền kiểm soát. Đây là cách xử lý tuỳ thuộc vào lúc nào bạn phát hiện lỗi:</span>
+        </p>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="icon">&#9998;</div>
+                <div>
+                    <h3>
+                        <span class="en">Undo options</span>
+                        <span class="vn">Các tuỳ chọn hoàn tác</span>
+                    </h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="steps-list">
+                    <div class="step-item">
+                        <div class="step-num">1</div>
+                        <div class="step-text">
+                            <span class="en"><strong>Haven't accepted yet?</strong> Press <kbd>n</kbd> (No) to reject the change. Claude will ask what to do instead.</span>
+                            <span class="vn"><strong>Chưa chấp nhận?</strong> Nhấn <kbd>n</kbd> (No) để từ chối thay đổi. Claude sẽ hỏi bạn muốn làm gì thay thế.</span>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">2</div>
+                        <div class="step-text">
+                            <span class="en"><strong>Already accepted?</strong> Press <kbd>Cmd</kbd> + <kbd>Z</kbd> (Mac) or <kbd>Ctrl</kbd> + <kbd>Z</kbd> (Windows) in the editor to undo.</span>
+                            <span class="vn"><strong>Đã chấp nhận rồi?</strong> Nhấn <kbd>Cmd</kbd> + <kbd>Z</kbd> (Mac) hoặc <kbd>Ctrl</kbd> + <kbd>Z</kbd> (Windows) trong editor để hoàn tác.</span>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">3</div>
+                        <div class="step-text">
+                            <span class="en"><strong>Tell Claude:</strong> "Undo that last change" or "That's wrong, instead do X" — Claude can fix its own mistakes.</span>
+                            <span class="vn"><strong>Nói với Claude:</strong> "Hoàn tác thay đổi vừa rồi" hoặc "Sai rồi, thay vào đó hãy làm X" — Claude có thể tự sửa lỗi của mình.</span>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">4</div>
+                        <div class="step-text">
+                            <span class="en"><strong>Nuclear option:</strong> If things are really messed up, close the file WITHOUT saving. Press <kbd>Cmd</kbd> + <kbd>Z</kbd> / <kbd>Ctrl</kbd> + <kbd>Z</kbd> until the file is clean, then save with <kbd>Cmd</kbd> + <kbd>S</kbd> / <kbd>Ctrl</kbd> + <kbd>S</kbd>.</span>
+                            <span class="vn"><strong>Phương án cuối:</strong> Nếu mọi thứ thật sự hỏng, đóng file MÀ KHÔNG LƯU. Nhấn <kbd>Cmd</kbd> + <kbd>Z</kbd> / <kbd>Ctrl</kbd> + <kbd>Z</kbd> cho đến khi file sạch, rồi lưu bằng <kbd>Cmd</kbd> + <kbd>S</kbd> / <kbd>Ctrl</kbd> + <kbd>S</kbd>.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box success">
+            <span class="en"><strong>Remember:</strong> Claude always asks for permission before making changes. You can always say "no" and give different instructions.</span>
+            <span class="vn"><strong>Nhớ:</strong> Claude luôn hỏi phép trước khi thay đổi. Bạn luôn có thể nói "không" và đưa ra chỉ dẫn khác.</span>
+        </div>
+    </div>
+
+    <!-- Section 5: Context is full / Claude is getting slow -->
+    <div class="section">
+        <h2><span class="num">05</span>
+            <span class="en">"Context is full / Claude is getting slow"</span>
+            <span class="vn">"Context đầy / Claude chậm dần"</span>
+        </h2>
+
+        <p class="section-intro">
+            <span class="en">Claude has a conversation memory limit (called "context"). When it fills up, Claude gets slower and may forget earlier instructions.</span>
+            <span class="vn">Claude có giới hạn bộ nhớ hội thoại (gọi là "context"). Khi đầy, Claude sẽ chậm hơn và có thể quên các chỉ dẫn trước đó.</span>
+        </p>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="icon">&#128024;</div>
+                <div>
+                    <h3>
+                        <span class="en">Signs the context is getting full</span>
+                        <span class="vn">Dấu hiệu context sắp đầy</span>
+                    </h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="steps-list">
+                    <div class="step-item">
+                        <div class="step-num">!</div>
+                        <div class="step-text">
+                            <span class="en">Claude responds noticeably slower than when you started</span>
+                            <span class="vn">Claude trả lời chậm hơn rõ rệt so với lúc mới bắt đầu</span>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">!</div>
+                        <div class="step-text">
+                            <span class="en">Claude forgets things you told it earlier in the conversation</span>
+                            <span class="vn">Claude quên những gì bạn nói trước đó trong cuộc hội thoại</span>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">!</div>
+                        <div class="step-text">
+                            <span class="en">Claude repeats work it already did or asks the same questions again</span>
+                            <span class="vn">Claude làm lại việc đã làm hoặc hỏi lại câu hỏi cũ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="icon">&#9889;</div>
+                <div>
+                    <h3>
+                        <span class="en">How to fix it</span>
+                        <span class="vn">Cách khắc phục</span>
+                    </h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="cmd-label">
+                    <span class="en">First try: compress the conversation</span>
+                    <span class="vn">Thử trước: nén cuộc hội thoại</span>
+                </div>
+                <div class="cmd-box">
+                    <code><span class="prompt">$ </span>/compact</code>
+                </div>
+
+                <div class="cmd-label" style="margin-top:1rem;">
+                    <span class="en">If still slow: start a fresh conversation</span>
+                    <span class="vn">Nếu vẫn chậm: bắt đầu cuộc hội thoại mới</span>
+                </div>
+                <div class="cmd-box">
+                    <code><span class="prompt">$ </span>/clear</code>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box tip">
+            <span class="en"><strong>Tip:</strong> For long projects, break your work into smaller sessions. Do one task, type <code class="inline">/clear</code>, then start the next task. This keeps Claude fast and focused.</span>
+            <span class="vn"><strong>Mẹo:</strong> Với dự án dài, hãy chia công việc thành các phiên nhỏ. Làm một nhiệm vụ, gõ <code class="inline">/clear</code>, rồi bắt đầu nhiệm vụ tiếp. Điều này giúp Claude nhanh và tập trung hơn.</span>
+        </div>
+    </div>
+
+    <!-- Section 6: My changes disappeared -->
+    <div class="section">
+        <h2><span class="num">06</span>
+            <span class="en">"My changes disappeared"</span>
+            <span class="vn">"Các thay đổi của tôi biến mất"</span>
+        </h2>
+
+        <p class="section-intro">
+            <span class="en">If you can't find changes you or Claude made, check these common causes:</span>
+            <span class="vn">Nếu bạn không tìm thấy các thay đổi bạn hoặc Claude đã làm, kiểm tra các nguyên nhân thường gặp sau:</span>
+        </p>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="icon">&#128269;</div>
+                <div>
+                    <h3>
+                        <span class="en">Checklist</span>
+                        <span class="vn">Danh sách kiểm tra</span>
+                    </h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="steps-list">
+                    <div class="step-item">
+                        <div class="step-num">1</div>
+                        <div class="step-text">
+                            <span class="en"><strong>Did you save the file?</strong> Press <kbd>Cmd</kbd> + <kbd>S</kbd> (Mac) or <kbd>Ctrl</kbd> + <kbd>S</kbd> (Windows). A dot on the file tab means unsaved changes.</span>
+                            <span class="vn"><strong>Bạn đã lưu file chưa?</strong> Nhấn <kbd>Cmd</kbd> + <kbd>S</kbd> (Mac) hoặc <kbd>Ctrl</kbd> + <kbd>S</kbd> (Windows). Dấu chấm trên tab file nghĩa là chưa lưu.</span>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">2</div>
+                        <div class="step-text">
+                            <span class="en"><strong>Are you looking at the right file?</strong> Check the tab at the top of the editor. You might have a similar file open.</span>
+                            <span class="vn"><strong>Bạn đang xem đúng file chưa?</strong> Kiểm tra tab ở phía trên editor. Có thể bạn đang mở file tương tự.</span>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">3</div>
+                        <div class="step-text">
+                            <span class="en"><strong>Accidentally rejected Claude's change?</strong> Just ask again: "Make that same change to [file name]"</span>
+                            <span class="vn"><strong>Vô tình từ chối thay đổi của Claude?</strong> Chỉ cần hỏi lại: "Làm lại thay đổi đó với [tên file]"</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box warning">
+            <span class="en"><strong>Important:</strong> Always commit your work regularly. Tell Claude: "Commit my changes" — this saves a snapshot you can always go back to.</span>
+            <span class="vn"><strong>Quan trọng:</strong> Luôn commit công việc thường xuyên. Nói với Claude: "Commit các thay đổi của tôi" — điều này lưu một bản sao bạn luôn có thể quay lại.</span>
+        </div>
+    </div>
+
+    <!-- Section 7: Permission / Access errors -->
+    <div class="section">
+        <h2><span class="num">07</span>
+            <span class="en">"Permission / Access errors"</span>
+            <span class="vn">"Lỗi quyền truy cập"</span>
+        </h2>
+
+        <p class="section-intro">
+            <span class="en">Sometimes the computer won't let you do something because of permissions. Here are the common ones:</span>
+            <span class="vn">Đôi khi máy tính không cho phép bạn làm gì đó vì quyền hạn. Đây là các trường hợp thường gặp:</span>
+        </p>
+
+        <div class="card">
+            <div class="card-body">
+                <div class="cmd-label">
+                    <span class="en">"Permission denied" when running a command</span>
+                    <span class="vn">"Permission denied" khi chạy lệnh</span>
+                </div>
+                <div class="cmd-box">
+                    <code><span class="prompt">$ </span>some-command<br><span style="color:#ff4466;">Permission denied</span></code>
+                </div>
+                <p class="section-intro" style="margin-top:0.5rem; margin-bottom:1.25rem;">
+                    <span class="en">Try adding <code class="inline">sudo</code> before the command. It will ask for your computer password.</span>
+                    <span class="vn">Thử thêm <code class="inline">sudo</code> trước lệnh. Nó sẽ hỏi mật khẩu máy tính của bạn.</span>
+                </p>
+
+                <div class="cmd-label">
+                    <span class="en">"Cannot write to file" — file is read-only</span>
+                    <span class="vn">"Cannot write to file" — file chỉ đọc</span>
+                </div>
+                <div class="cmd-box">
+                    <code><span class="prompt">$ </span><span class="comment"><span class="en"># Ask Claude to check</span><span class="vn"># Nhờ Claude kiểm tra</span></span><br><span style="color:var(--text);">Check the permissions on style.css</span></code>
+                </div>
+                <p class="section-intro" style="margin-top:0.5rem; margin-bottom:1.25rem;">
+                    <span class="en">The file might be read-only. Ask Claude to check permissions and fix it for you.</span>
+                    <span class="vn">File có thể chỉ đọc. Nhờ Claude kiểm tra quyền hạn và sửa giúp bạn.</span>
+                </p>
+
+                <div class="cmd-label">
+                    <span class="en">Login expired</span>
+                    <span class="vn">Hết phiên đăng nhập</span>
+                </div>
+                <div class="cmd-box">
+                    <code><span class="prompt">$ </span>/login</code>
+                </div>
+                <p class="section-intro" style="margin-top:0.5rem;">
+                    <span class="en">Type <code class="inline">/login</code> in Claude Code to re-authenticate your account.</span>
+                    <span class="vn">Gõ <code class="inline">/login</code> trong Claude Code để đăng nhập lại tài khoản.</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 8: Getting Help -->
+    <div class="section">
+        <h2><span class="num">08</span>
+            <span class="en">Getting Help</span>
+            <span class="vn">Tìm kiếm Trợ giúp</span>
+        </h2>
+
+        <p class="section-intro">
+            <span class="en">If you're stuck, here are your best resources:</span>
+            <span class="vn">Nếu bạn bị mắc, đây là các nguồn trợ giúp tốt nhất:</span>
+        </p>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="icon">&#128218;</div>
+                <div>
+                    <h3>
+                        <span class="en">Resources</span>
+                        <span class="vn">Tài nguyên</span>
+                    </h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="steps-list">
+                    <div class="step-item">
+                        <div class="step-num">1</div>
+                        <div class="step-text">
+                            <span class="en"><strong>Ask Claude Code itself:</strong> "How do I [thing]?" — Claude can help with its own usage and troubleshooting</span>
+                            <span class="vn"><strong>Hỏi chính Claude Code:</strong> "Làm thế nào để [việc gì đó]?" — Claude có thể tự hướng dẫn cách sử dụng và xử lý sự cố</span>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">2</div>
+                        <div class="step-text">
+                            <span class="en"><strong>Wildcats setup guide:</strong> <a href="https://chunin1103.github.io/wildcats-setup/" style="color:var(--primary-light);">chunin1103.github.io/wildcats-setup</a></span>
+                            <span class="vn"><strong>Hướng dẫn cài đặt Wildcats:</strong> <a href="https://chunin1103.github.io/wildcats-setup/" style="color:var(--primary-light);">chunin1103.github.io/wildcats-setup</a></span>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">3</div>
+                        <div class="step-text">
+                            <span class="en"><strong>Claude Code official docs:</strong> <a href="https://docs.anthropic.com/en/docs/claude-code" style="color:var(--primary-light);">docs.anthropic.com/en/docs/claude-code</a></span>
+                            <span class="vn"><strong>Tài liệu chính thức Claude Code:</strong> <a href="https://docs.anthropic.com/en/docs/claude-code" style="color:var(--primary-light);">docs.anthropic.com/en/docs/claude-code</a></span>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">4</div>
+                        <div class="step-text">
+                            <span class="en"><strong>Contact your Wildcats partner</strong> for hands-on support with your specific project</span>
+                            <span class="vn"><strong>Liên hệ đối tác Wildcats</strong> để được hỗ trợ trực tiếp với dự án cụ thể của bạn</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box success">
+            <span class="en"><strong>You're doing great!</strong> The fact that you're reading a troubleshooting guide means you're learning. Every developer — even experts — runs into these issues. You've got this.</span>
+            <span class="vn"><strong>Bạn đang làm rất tốt!</strong> Việc bạn đang đọc hướng dẫn xử lý sự cố chứng tỏ bạn đang học. Mọi lập trình viên — kể cả chuyên gia — đều gặp những vấn đề này. Bạn làm được.</span>
+        </div>
+    </div>
+
+    <!-- Page Navigation -->
+    <div class="page-nav">
+        <a href="project-setup.html">
+            <span class="label">
+                <span class="en">Back</span>
+                <span class="vn">Quay lại</span>
+            </span>
+            <span class="title">
+                <span class="en">&larr; Project Setup</span>
+                <span class="vn">&larr; Thiết lập Dự án</span>
+            </span>
+        </a>
+        <a href="index.html" class="next">
+            <span class="label">
+                <span class="en">Next</span>
+                <span class="vn">Tiếp theo</span>
+            </span>
+            <span class="title">
+                <span class="en">Home &rarr;</span>
+                <span class="vn">Trang chủ &rarr;</span>
+            </span>
+        </a>
+    </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <p>
+        <a href="https://wildcats.global">Wildcats</a>
+        &nbsp;&middot;&nbsp;
+        <span class="en">AI Integration for Business</span>
+        <span class="vn">Tích hợp AI cho Doanh nghiệp</span>
+    </p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Terminal Panel — Wildcats Manual</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="lang.js"></script>
+</head>
+<body class="lang-en">
+
+<div class="bg-gradient">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+</div>
+<div class="bg-noise"></div>
+
+<!-- Navigation -->
+<nav class="top-nav">
+    <div class="top-nav-inner">
+        <a href="index.html" class="nav-brand"><img src="assets/wildcats-logo.png" alt="Wildcats AI Studio"></a>
+        <div style="display:flex; align-items:center;">
+            <div class="nav-links">
+                <a href="index.html">
+                    <span class="en">Home</span>
+                    <span class="vn">Trang chủ</span>
+                </a>
+                <a href="terminal.html" class="active">Terminal</a>
+                <a href="vscode.html">VS Code</a>
+                <a href="claude-code.html">Claude Code</a>
+                <a href="prompting.html">
+                    <span class="en">Prompting</span>
+                    <span class="vn">Viết Prompt</span>
+                </a>
+                <a href="troubleshooting.html">
+                    <span class="en">Help</span>
+                    <span class="vn">Trợ giúp</span>
+                </a>
+            </div>
+            <div class="lang-toggle">
+                <button class="lang-btn active" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="vn">VN</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Page Content -->
+<div class="page">
+
+    <div class="page-header">
+        <div class="badge">Chapter 1</div>
+        <h1>
+            <span class="en">The <em>Terminal</em> Panel</span>
+            <span class="vn">Panel <em>Terminal</em> trong VS Code</span>
+        </h1>
+        <p>
+            <span class="en">The terminal panel is the text area at the bottom of VS Code. It's where you type commands and where Claude Code runs.</span>
+            <span class="vn">Panel terminal là vùng chữ ở phía dưới VS Code. Đây là nơi bạn gõ lệnh và nơi Claude Code hoạt động.</span>
+        </p>
+    </div>
+
+    <!-- Section 1: What is the Terminal Panel? -->
+    <div class="section">
+        <h2><span class="num">01</span>
+            <span class="en">What is the Terminal Panel?</span>
+            <span class="vn">Panel Terminal là gì?</span>
+        </h2>
+
+        <p class="section-intro">
+            <span class="en">VS Code has a built-in terminal at the bottom of the window. Think of it as a text conversation with your computer — you type a command, press <kbd>Enter</kbd>, and the computer responds. This is where you'll launch Claude Code and run all your commands.</span>
+            <span class="vn">VS Code có một terminal tích hợp ở phía dưới cửa sổ. Hãy nghĩ nó như một cuộc trò chuyện bằng chữ với máy tính — bạn gõ lệnh, nhấn <kbd>Enter</kbd>, và máy tính trả lời. Đây là nơi bạn sẽ khởi chạy Claude Code và chạy tất cả các lệnh.</span>
+        </p>
+
+        <!-- SVG: VS Code layout with terminal panel highlighted -->
+        <div class="diagram-wrap">
+            <svg viewBox="0 0 580 340" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-width:580px;">
+                <!-- VS Code window -->
+                <rect x="10" y="5" width="560" height="330" rx="10" fill="#1e1e2e" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+
+                <!-- Title bar -->
+                <rect x="10" y="5" width="560" height="28" rx="10" fill="rgba(255,255,255,0.05)"/>
+                <rect x="10" y="23" width="560" height="10" fill="rgba(255,255,255,0.05)"/>
+                <circle cx="28" cy="19" r="5" fill="#ff5f57"/>
+                <circle cx="44" cy="19" r="5" fill="#febc2e"/>
+                <circle cx="60" cy="19" r="5" fill="#28c840"/>
+                <text x="290" y="22" text-anchor="middle" fill="rgba(255,255,255,0.35)" font-family="Inter, sans-serif" font-size="10" font-weight="600">my-project — VS Code</text>
+
+                <!-- Sidebar (file explorer) -->
+                <rect x="10" y="33" width="120" height="302" fill="rgba(255,255,255,0.02)"/>
+                <line x1="130" y1="33" x2="130" y2="335" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                <text x="22" y="52" fill="rgba(255,255,255,0.3)" font-family="Inter, sans-serif" font-size="9" font-weight="600" text-transform="uppercase" letter-spacing="0.1em">EXPLORER</text>
+                <text x="26" y="72" fill="rgba(255,255,255,0.25)" font-family="SF Mono, monospace" font-size="10">index.html</text>
+                <text x="26" y="88" fill="rgba(255,255,255,0.25)" font-family="SF Mono, monospace" font-size="10">style.css</text>
+                <text x="26" y="104" fill="rgba(255,255,255,0.4)" font-family="SF Mono, monospace" font-size="10" font-weight="600">CLAUDE.md</text>
+                <text x="26" y="120" fill="rgba(255,255,255,0.25)" font-family="SF Mono, monospace" font-size="10">package.json</text>
+
+                <!-- Editor area (dimmed) -->
+                <rect x="130" y="33" width="440" height="150" fill="rgba(255,255,255,0.01)"/>
+                <text x="160" y="58" fill="rgba(255,255,255,0.15)" font-family="SF Mono, monospace" font-size="10">1  &lt;!DOCTYPE html&gt;</text>
+                <text x="160" y="73" fill="rgba(255,255,255,0.15)" font-family="SF Mono, monospace" font-size="10">2  &lt;html lang="en"&gt;</text>
+                <text x="160" y="88" fill="rgba(255,255,255,0.15)" font-family="SF Mono, monospace" font-size="10">3  &lt;head&gt;</text>
+                <text x="160" y="103" fill="rgba(255,255,255,0.15)" font-family="SF Mono, monospace" font-size="10">4    &lt;title&gt;My Project&lt;/title&gt;</text>
+                <text x="350" y="120" fill="rgba(255,255,255,0.08)" font-family="Inter, sans-serif" font-size="11">Editor area</text>
+
+                <!-- Tab bar labels -->
+                <rect x="130" y="33" width="440" height="22" fill="rgba(255,255,255,0.02)"/>
+                <text x="148" y="48" fill="rgba(255,255,255,0.15)" font-family="Inter, sans-serif" font-size="10">PROBLEMS</text>
+                <text x="218" y="48" fill="rgba(255,255,255,0.15)" font-family="Inter, sans-serif" font-size="10">OUTPUT</text>
+                <!-- Active TERMINAL tab -->
+                <rect x="272" y="33" width="80" height="22" fill="rgba(230,55,98,0.08)"/>
+                <text x="282" y="48" fill="#FF4D7A" font-family="Inter, sans-serif" font-size="10" font-weight="700">TERMINAL</text>
+
+                <!-- Divider line -->
+                <line x1="130" y1="183" x2="570" y2="183" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+                <!-- TERMINAL PANEL (highlighted) -->
+                <rect x="130" y="183" width="440" height="152" fill="rgba(230,55,98,0.04)" stroke="#E63762" stroke-width="1.5" stroke-dasharray="6 3" rx="0"/>
+
+                <!-- Terminal content -->
+                <text x="145" y="206" fill="#FF4D7A" font-family="SF Mono, Consolas, monospace" font-size="12">$</text>
+                <text x="158" y="206" fill="#F5F5F7" font-family="SF Mono, Consolas, monospace" font-size="12">ls</text>
+                <text x="145" y="224" fill="#A1A1AA" font-family="SF Mono, Consolas, monospace" font-size="11">index.html  style.css  CLAUDE.md  package.json</text>
+                <text x="145" y="246" fill="#FF4D7A" font-family="SF Mono, Consolas, monospace" font-size="12">$</text>
+                <text x="158" y="246" fill="#F5F5F7" font-family="SF Mono, Consolas, monospace" font-size="12">claude</text>
+                <text x="145" y="268" fill="#4ade80" font-family="SF Mono, Consolas, monospace" font-size="11">Claude Code starting...</text>
+                <text x="145" y="290" fill="#FF4D7A" font-family="SF Mono, Consolas, monospace" font-size="12">$</text>
+                <rect x="158" y="281" width="8" height="13" fill="#FF4D7A" opacity="0.7">
+                    <animate attributeName="opacity" values="0.7;0;0.7" dur="1.2s" repeatCount="indefinite"/>
+                </rect>
+
+                <!-- Label arrow -->
+                <text x="420" y="315" fill="#FF4D7A" font-family="Inter, sans-serif" font-size="11" font-weight="700">
+                    <tspan class="en">TERMINAL PANEL</tspan>
+                    <tspan class="vn">PANEL TERMINAL</tspan>
+                </text>
+            </svg>
+        </div>
+
+        <div class="info-box tip">
+            <span class="en"><strong>The $ sign</strong> — you'll see this in examples. It means "this is where you type." Don't type the $ itself, just the command after it.</span>
+            <span class="vn"><strong>Ký hiệu $</strong> — bạn sẽ thấy nó trong các ví dụ. Nó có nghĩa là "đây là chỗ bạn gõ lệnh." Đừng gõ ký tự $ mà chỉ gõ lệnh phía sau nó.</span>
+        </div>
+    </div>
+
+    <!-- Section 2: Opening the Terminal Panel -->
+    <div class="section">
+        <h2><span class="num">02</span>
+            <span class="en">Opening the Terminal Panel</span>
+            <span class="vn">Mở Panel Terminal</span>
+        </h2>
+
+        <p class="section-intro">
+            <span class="en">If you don't see the terminal panel at the bottom of VS Code, here's how to open it:</span>
+            <span class="vn">Nếu bạn không thấy panel terminal ở phía dưới VS Code, đây là cách mở nó:</span>
+        </p>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="icon">&#9000;</div>
+                <div>
+                    <h3>
+                        <span class="en">Keyboard Shortcut (fastest)</span>
+                        <span class="vn">Phím tắt (nhanh nhất)</span>
+                    </h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>macOS</th>
+                                <th>Windows / Linux</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><kbd>Ctrl</kbd> + <kbd>`</kbd></td>
+                                <td><kbd>Ctrl</kbd> + <kbd>`</kbd></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="info-box tip" style="margin-top:0.5rem;">
+                    <span class="en"><strong>The ` key</strong> is the backtick — it's on the top-left of your keyboard, next to the number 1. Same shortcut toggles the panel open and closed.</span>
+                    <span class="vn"><strong>Phím `</strong> là phím backtick — ở góc trên bên trái bàn phím, cạnh số 1. Cùng phím tắt này để mở và đóng panel.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="icon">&#128065;</div>
+                <div>
+                    <h3>
+                        <span class="en">Using the Menu</span>
+                        <span class="vn">Dùng Menu</span>
+                    </h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="steps-list">
+                    <div class="step-item">
+                        <div class="step-num">1</div>
+                        <div class="step-text">
+                            <span class="en">Click <strong>View</strong> in the top menu bar</span>
+                            <span class="vn">Click <strong>View</strong> trên thanh menu phía trên</span>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">2</div>
+                        <div class="step-text">
+                            <span class="en">Click <strong>Terminal</strong></span>
+                            <span class="vn">Click <strong>Terminal</strong></span>
+                        </div>
+                    </div>
+                </div>
+                <p class="section-intro" style="margin-top:0.75rem;">
+                    <span class="en">The terminal panel will appear at the bottom of VS Code. You can drag the top edge to resize it.</span>
+                    <span class="vn">Panel terminal sẽ xuất hiện ở phía dưới VS Code. Bạn có thể kéo mép trên để thay đổi kích thước.</span>
+                </p>
+            </div>
+        </div>
+
+        <div class="screenshot-slot" style="border:none; padding:0;">
+            <img src="assets/terminal-menu.png" alt="Terminal menu in VS Code" style="max-width:100%; border-radius:8px; border:1px solid var(--border);">
+        </div>
+    </div>
+
+    <!-- Section 3: Essential Commands -->
+    <div class="section">
+        <h2><span class="num">03</span>
+            <span class="en">Essential Commands</span>
+            <span class="vn">Các Lệnh Cần Biết</span>
+        </h2>
+
+        <p class="section-intro">
+            <span class="en">You only need a handful of commands. Type these in the terminal panel and press <kbd>Enter</kbd>:</span>
+            <span class="vn">Bạn chỉ cần vài lệnh cơ bản. Gõ các lệnh này vào panel terminal và nhấn <kbd>Enter</kbd>:</span>
+        </p>
+
+        <!-- pwd -->
+        <div class="card">
+            <div class="card-header">
+                <div class="icon">&#128205;</div>
+                <div>
+                    <h3><code class="inline">pwd</code>
+                        <span class="en">— Where am I?</span>
+                        <span class="vn">— Tôi đang ở đâu?</span>
+                    </h3>
+                    <p>
+                        <span class="en">Shows which folder the terminal is currently in</span>
+                        <span class="vn">Hiển thị thư mục mà terminal đang trỏ đến</span>
+                    </p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="cmd-box">
+                    <code><span class="prompt">$ </span>pwd<br><span class="comment">/Users/yourname/Desktop/my-project</span></code>
+                </div>
+                <div class="info-box tip" style="margin-top:0.75rem;">
+                    <span class="en"><strong>Good news:</strong> When you open a folder in VS Code, the terminal automatically starts inside that folder. So you usually don't need to <code class="inline">cd</code> anywhere.</span>
+                    <span class="vn"><strong>Tin vui:</strong> Khi bạn mở thư mục trong VS Code, terminal tự động bắt đầu trong thư mục đó. Nên thường bạn không cần <code class="inline">cd</code> đi đâu cả.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ls -->
+        <div class="card">
+            <div class="card-header">
+                <div class="icon">&#128194;</div>
+                <div>
+                    <h3><code class="inline">ls</code>
+                        <span class="en">— What's in this folder?</span>
+                        <span class="vn">— Có gì trong thư mục này?</span>
+                    </h3>
+                    <p>
+                        <span class="en">Lists all files and folders</span>
+                        <span class="vn">Liệt kê tất cả file và thư mục</span>
+                    </p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="cmd-box">
+                    <code><span class="prompt">$ </span>ls<br><span class="comment">README.md  index.html  style.css  images/</span></code>
+                </div>
+                <div class="info-box tip" style="margin-top:0.75rem;">
+                    <span class="en"><strong>On Windows PowerShell:</strong> <code class="inline">ls</code> works too! You can use it on all platforms.</span>
+                    <span class="vn"><strong>Trên Windows PowerShell:</strong> <code class="inline">ls</code> cũng hoạt động! Bạn có thể dùng trên mọi nền tảng.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- cd -->
+        <div class="card">
+            <div class="card-header">
+                <div class="icon">&#128682;</div>
+                <div>
+                    <h3><code class="inline">cd</code>
+                        <span class="en">— Go to a folder</span>
+                        <span class="vn">— Đi đến thư mục</span>
+                    </h3>
+                    <p>
+                        <span class="en">Change Directory — move into a different folder</span>
+                        <span class="vn">Đổi thư mục — di chuyển đến thư mục khác</span>
+                    </p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="cmd-label">
+                    <span class="en">Go into a sub-folder</span>
+                    <span class="vn">Đi vào thư mục con</span>
+                </div>
+                <div class="cmd-box">
+                    <code><span class="prompt">$ </span>cd images</code>
+                </div>
+
+                <div class="cmd-label">
+                    <span class="en">Go back one level</span>
+                    <span class="vn">Quay lại một cấp</span>
+                </div>
+                <div class="cmd-box">
+                    <code><span class="prompt">$ </span>cd ..</code>
+                </div>
+
+                <div class="info-box tip" style="margin-top:0.75rem;">
+                    <span class="en"><strong>Remember:</strong> The terminal panel usually opens in your project folder already. You rarely need <code class="inline">cd</code> — but it's good to know just in case.</span>
+                    <span class="vn"><strong>Nhớ nhé:</strong> Panel terminal thường mở sẵn trong thư mục dự án. Bạn hiếm khi cần <code class="inline">cd</code> — nhưng biết để phòng khi cần.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- clear -->
+        <div class="card">
+            <div class="card-header">
+                <div class="icon">&#10060;</div>
+                <div>
+                    <h3><code class="inline">clear</code>
+                        <span class="en">— Clean up the screen</span>
+                        <span class="vn">— Xóa màn hình</span>
+                    </h3>
+                    <p>
+                        <span class="en">Clears all the text so you get a fresh terminal</span>
+                        <span class="vn">Xóa toàn bộ chữ để có terminal sạch</span>
+                    </p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="cmd-box">
+                    <code><span class="prompt">$ </span>clear</code>
+                </div>
+                <div class="info-box tip" style="margin-top:0.75rem;">
+                    <span class="en"><strong>Shortcut:</strong> <kbd>Cmd</kbd> + <kbd>K</kbd> (Mac) or <kbd>Ctrl</kbd> + <kbd>K</kbd> (Windows) does the same thing inside the VS Code terminal.</span>
+                    <span class="vn"><strong>Phím tắt:</strong> <kbd>Cmd</kbd> + <kbd>K</kbd> (Mac) hoặc <kbd>Ctrl</kbd> + <kbd>K</kbd> (Windows) cũng có tác dụng tương tự trong terminal VS Code.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 4: How Folders Work -->
+    <div class="section">
+        <h2><span class="num">04</span>
+            <span class="en">How Folders Work</span>
+            <span class="vn">Thư mục Hoạt động Như thế nào</span>
+        </h2>
+
+        <p class="section-intro">
+            <span class="en">Your computer organizes files in a tree of folders. The file explorer on the left side of VS Code shows this tree visually. The terminal does the same thing, but with text commands.</span>
+            <span class="vn">Máy tính tổ chức file theo dạng cây thư mục. Cây thư mục bên trái VS Code hiển thị trực quan cây này. Terminal cũng làm việc tương tự, nhưng bằng lệnh chữ.</span>
+        </p>
+
+        <!-- SVG: Folder tree diagram -->
+        <div class="diagram-wrap">
+            <svg viewBox="0 0 500 240" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-width:500px;">
+                <!-- VS Code opened folder -->
+                <rect x="150" y="10" width="200" height="36" rx="8" fill="rgba(230,55,98,0.15)" stroke="#E63762" stroke-width="1.5"/>
+                <text x="250" y="33" text-anchor="middle" fill="#FF4D7A" font-family="SF Mono, monospace" font-size="13" font-weight="600">my-project/</text>
+                <text x="250" y="7" text-anchor="middle" fill="rgba(255,255,255,0.25)" font-family="Inter, sans-serif" font-size="9">
+                    <tspan class="en">YOUR PROJECT (opened in VS Code)</tspan>
+                    <tspan class="vn">DỰ ÁN CỦA BẠN (mở trong VS Code)</tspan>
+                </text>
+
+                <!-- Lines from project -->
+                <line x1="200" y1="46" x2="100" y2="90" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+                <line x1="250" y1="46" x2="250" y2="90" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+                <line x1="300" y1="46" x2="400" y2="90" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+
+                <!-- Files -->
+                <rect x="45" y="90" width="110" height="32" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+                <text x="100" y="111" text-anchor="middle" fill="#A1A1AA" font-family="SF Mono, monospace" font-size="11">index.html</text>
+
+                <rect x="195" y="90" width="110" height="32" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+                <text x="250" y="111" text-anchor="middle" fill="#A1A1AA" font-family="SF Mono, monospace" font-size="11">CLAUDE.md</text>
+
+                <rect x="345" y="90" width="110" height="32" rx="6" fill="rgba(59,130,246,0.12)" stroke="#3b82f6" stroke-width="1"/>
+                <text x="400" y="111" text-anchor="middle" fill="#60a5fa" font-family="SF Mono, monospace" font-size="11">images/</text>
+
+                <!-- Sub-folder contents -->
+                <line x1="400" y1="122" x2="370" y2="158" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+                <line x1="400" y1="122" x2="430" y2="158" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+
+                <rect x="320" y="158" width="100" height="28" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                <text x="370" y="176" text-anchor="middle" fill="#52525B" font-family="SF Mono, monospace" font-size="10">logo.png</text>
+
+                <rect x="380" y="158" width="100" height="28" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                <text x="430" y="176" text-anchor="middle" fill="#52525B" font-family="SF Mono, monospace" font-size="10">banner.jpg</text>
+
+                <!-- VS Code sidebar = same tree -->
+                <text x="250" y="220" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-family="Inter, sans-serif" font-size="11">
+                    <tspan class="en">This is exactly what the file explorer sidebar shows!</tspan>
+                    <tspan class="vn">Đây chính là những gì cây thư mục bên trái hiển thị!</tspan>
+                </text>
+            </svg>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <div class="cmd-label">
+                    <span class="en">Example: see your project files and enter a sub-folder</span>
+                    <span class="vn">Ví dụ: xem file dự án và vào thư mục con</span>
+                </div>
+                <div class="cmd-box">
+                    <code><span class="prompt">$ </span>ls<br><span class="comment">index.html  CLAUDE.md  images/</span><br><br><span class="prompt">$ </span>cd images<br><span class="prompt">$ </span>ls<br><span class="comment">logo.png  banner.jpg</span><br><br><span class="prompt">$ </span>cd ..<br><span class="comment">(back to my-project/)</span></code>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 5: Copy & Paste -->
+    <div class="section">
+        <h2><span class="num">05</span>
+            <span class="en">Copy & Paste in the Terminal Panel</span>
+            <span class="vn">Copy & Paste trong Panel Terminal</span>
+        </h2>
+
+        <p class="section-intro">
+            <span class="en">Copy and paste works in the VS Code terminal just like anywhere else in VS Code:</span>
+            <span class="vn">Copy và paste trong terminal VS Code hoạt động giống như mọi nơi khác trong VS Code:</span>
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>
+                            <span class="en">Action</span>
+                            <span class="vn">Thao tác</span>
+                        </th>
+                        <th>macOS</th>
+                        <th>Windows</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Copy</td>
+                        <td><kbd>Cmd</kbd> + <kbd>C</kbd></td>
+                        <td><kbd>Ctrl</kbd> + <kbd>C</kbd></td>
+                    </tr>
+                    <tr>
+                        <td>Paste</td>
+                        <td><kbd>Cmd</kbd> + <kbd>V</kbd></td>
+                        <td><kbd>Ctrl</kbd> + <kbd>V</kbd></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="en">Cancel a running command</span>
+                            <span class="vn">Hủy lệnh đang chạy</span>
+                        </td>
+                        <td><kbd>Ctrl</kbd> + <kbd>C</kbd></td>
+                        <td><kbd>Ctrl</kbd> + <kbd>C</kbd></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="en">Open / close terminal</span>
+                            <span class="vn">Mở / đóng terminal</span>
+                        </td>
+                        <td><kbd>Ctrl</kbd> + <kbd>`</kbd></td>
+                        <td><kbd>Ctrl</kbd> + <kbd>`</kbd></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="info-box tip">
+            <span class="en"><strong>Nice:</strong> Unlike a standalone terminal, the VS Code terminal uses the same copy/paste shortcuts as the rest of VS Code. No weird key combos to remember.</span>
+            <span class="vn"><strong>Tiện lợi:</strong> Không giống terminal độc lập, terminal VS Code dùng cùng phím tắt copy/paste như phần còn lại của VS Code. Không cần nhớ tổ hợp phím lạ.</span>
+        </div>
+    </div>
+
+    <!-- Section 6: Understanding Errors -->
+    <div class="section">
+        <h2><span class="num">06</span>
+            <span class="en">Reading Error Messages</span>
+            <span class="vn">Đọc hiểu Thông báo Lỗi</span>
+        </h2>
+
+        <p class="section-intro">
+            <span class="en">Errors look scary but they're just the computer telling you what went wrong. Here are the most common ones:</span>
+            <span class="vn">Lỗi trông đáng sợ nhưng chỉ là máy tính nói cho bạn biết chuyện gì sai. Đây là các lỗi thường gặp nhất:</span>
+        </p>
+
+        <div class="card">
+            <div class="card-body">
+                <div class="cmd-label">
+                    <span class="en">"command not found" — you misspelled something</span>
+                    <span class="vn">"command not found" — bạn gõ sai lệnh</span>
+                </div>
+                <div class="cmd-box">
+                    <code><span class="prompt">$ </span>cloude<br><span style="color:#ff4466;">command not found: cloude</span></code>
+                </div>
+                <p class="section-intro" style="margin-top:0.5rem; margin-bottom:1.25rem;">
+                    <span class="en">Check spelling. It's <code class="inline">claude</code>, not <code class="inline">cloude</code>.</span>
+                    <span class="vn">Kiểm tra chính tả. Phải là <code class="inline">claude</code>, không phải <code class="inline">cloude</code>.</span>
+                </p>
+
+                <div class="cmd-label">
+                    <span class="en">"No such file or directory" — wrong folder name</span>
+                    <span class="vn">"No such file or directory" — sai tên thư mục</span>
+                </div>
+                <div class="cmd-box">
+                    <code><span class="prompt">$ </span>cd my-projcet<br><span style="color:#ff4466;">no such file or directory: my-projcet</span></code>
+                </div>
+                <p class="section-intro" style="margin-top:0.5rem; margin-bottom:1.25rem;">
+                    <span class="en">The folder name is wrong. Type <code class="inline">ls</code> to see what's actually there.</span>
+                    <span class="vn">Tên thư mục sai. Gõ <code class="inline">ls</code> để xem thực tế có gì.</span>
+                </p>
+
+                <div class="cmd-label">
+                    <span class="en">"Permission denied" — need admin access</span>
+                    <span class="vn">"Permission denied" — cần quyền admin</span>
+                </div>
+                <div class="cmd-box">
+                    <code><span class="prompt">$ </span>some-command<br><span style="color:#ff4466;">Permission denied</span></code>
+                </div>
+                <p class="section-intro" style="margin-top:0.5rem;">
+                    <span class="en">Try adding <code class="inline">sudo</code> before the command. It will ask for your password.</span>
+                    <span class="vn">Thử thêm <code class="inline">sudo</code> trước lệnh. Nó sẽ yêu cầu nhập mật khẩu.</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 7: Quick Reference -->
+    <div class="section">
+        <h2><span class="num">07</span>
+            <span class="en">Quick Reference</span>
+            <span class="vn">Tra cứu Nhanh</span>
+        </h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>
+                            <span class="en">Command</span>
+                            <span class="vn">Lệnh</span>
+                        </th>
+                        <th>
+                            <span class="en">What it does</span>
+                            <span class="vn">Công dụng</span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>pwd</code></td>
+                        <td>
+                            <span class="en">Show current folder</span>
+                            <span class="vn">Hiển thị thư mục hiện tại</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><code>ls</code></td>
+                        <td>
+                            <span class="en">List files here</span>
+                            <span class="vn">Liệt kê file ở đây</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><code>cd folder-name</code></td>
+                        <td>
+                            <span class="en">Go into a folder</span>
+                            <span class="vn">Đi vào thư mục</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><code>cd ..</code></td>
+                        <td>
+                            <span class="en">Go back one level</span>
+                            <span class="vn">Quay lại một cấp</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><code>clear</code></td>
+                        <td>
+                            <span class="en">Clean screen</span>
+                            <span class="vn">Xóa màn hình</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><code>claude</code></td>
+                        <td>
+                            <span class="en">Start Claude Code</span>
+                            <span class="vn">Khởi động Claude Code</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Section 8: Try it -->
+    <div class="section">
+        <h2><span class="num">08</span>
+            <span class="en">Try It Yourself</span>
+            <span class="vn">Tự Thực hành</span>
+        </h2>
+
+        <p class="section-intro">
+            <span class="en">Open VS Code, press <kbd>Ctrl</kbd> + <kbd>`</kbd> to open the terminal panel, and try these:</span>
+            <span class="vn">Mở VS Code, nhấn <kbd>Ctrl</kbd> + <kbd>`</kbd> để mở panel terminal, và thử các lệnh sau:</span>
+        </p>
+
+        <div class="card">
+            <div class="card-body">
+                <div class="steps-list">
+                    <div class="step-item">
+                        <div class="step-num">1</div>
+                        <div class="step-text">
+                            <span class="en">Type <code class="inline">pwd</code> and press Enter — see which folder you're in</span>
+                            <span class="vn">Gõ <code class="inline">pwd</code> và nhấn Enter — xem bạn đang ở thư mục nào</span>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">2</div>
+                        <div class="step-text">
+                            <span class="en">Type <code class="inline">ls</code> — see all the files in your project</span>
+                            <span class="vn">Gõ <code class="inline">ls</code> — xem tất cả file trong dự án</span>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">3</div>
+                        <div class="step-text">
+                            <span class="en">Type <code class="inline">clear</code> — clean up the screen</span>
+                            <span class="vn">Gõ <code class="inline">clear</code> — xóa sạch màn hình</span>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">4</div>
+                        <div class="step-text">
+                            <span class="en">Type <code class="inline">claude</code> — launch Claude Code!</span>
+                            <span class="vn">Gõ <code class="inline">claude</code> — khởi động Claude Code!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box success">
+            <span class="en"><strong>You got this!</strong> If these commands worked, you know everything you need. Head to the next chapter to learn more about VS Code itself.</span>
+            <span class="vn"><strong>Bạn làm được rồi!</strong> Nếu các lệnh này chạy được, bạn đã biết đủ rồi. Sang chương tiếp theo để tìm hiểu thêm về VS Code nhé.</span>
+        </div>
+    </div>
+
+    <!-- Page Navigation -->
+    <div class="page-nav">
+        <a href="index.html">
+            <span class="label">
+                <span class="en">Back</span>
+                <span class="vn">Quay lại</span>
+            </span>
+            <span class="title">
+                <span class="en">&larr; Home</span>
+                <span class="vn">&larr; Trang chủ</span>
+            </span>
+        </a>
+        <a href="vscode.html" class="next">
+            <span class="label">
+                <span class="en">Next</span>
+                <span class="vn">Tiếp theo</span>
+            </span>
+            <span class="title">
+                <span class="en">VS Code Basics &rarr;</span>
+                <span class="vn">Cơ bản về VS Code &rarr;</span>
+            </span>
+        </a>
+    </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <p>
+        <a href="https://wildcats.global">Wildcats</a>
+        &nbsp;&middot;&nbsp;
+        <span class="en">AI Integration for Business</span>
+        <span class="vn">Tích hợp AI cho Doanh nghiệp</span>
+    </p>
+</footer>
+
+<script>
+function switchTab(btn, panelId) {
+    var parent = btn.closest('.card');
+    parent.querySelectorAll('.tab-btn').forEach(function(t) { t.classList.remove('active'); });
+    parent.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+    btn.classList.add('active');
+    document.getElementById(panelId).classList.add('active');
+}
+</script>
+
+</body>
+</html>
